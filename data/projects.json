@@ -152,6 +152,19 @@
   ],
   "openSource": [
     {
+      "id": "victus-eco",
+      "title": "Victus Eco",
+      "description": {
+        "es": "Configura un plan de energía reversible para ahorrar batería en Windows 11 desde el escritorio.",
+        "en": "Sets up a reversible power plan to save battery on Windows 11 from the desktop."
+      },
+      "stack": ["PowerShell", "Windows 11"],
+      "repo": "https://github.com/maxisantibanez/ecovictus",
+      "demo": null,
+      "year": "2026",
+      "hidden": false
+    },
+    {
       "id": "licita-lab",
       "title": "licita-lab",
       "description": {
