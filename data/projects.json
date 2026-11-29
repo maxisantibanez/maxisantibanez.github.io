@@ -7,9 +7,16 @@
         "en": "ERP and B2B portal for institutional apparel"
       },
       "context": {
-        "es": "Empresa mediana, venta y confección de indumentaria institucional",
-        "en": "Mid-sized company, institutional apparel sales and manufacturing"
+        "es": "TiendaBomberos · Venta y confección de indumentaria institucional",
+        "en": "TiendaBomberos · Institutional apparel sales and manufacturing"
       },
+      "companies": [
+        {
+          "name": "TiendaBomberos",
+          "url": "https://www.tiendabomberos.cl/",
+          "logo": "assets/logos/tiendabomberos.webp"
+        }
+      ],
       "problem": {
         "es": "Cotizaciones, producción, inventario y pedidos institucionales se gestionaban por separado.",
         "en": "Quotes, production, inventory and institutional orders were managed separately."
@@ -55,9 +62,16 @@
         "en": "Catalog and compatibility automation for Mercado Libre"
       },
       "context": {
-        "es": "Empresa mediana, comercio minorista de productos técnicos",
-        "en": "Mid-sized company, technical products retail"
+        "es": "TopRepuestos · Tienda oficial en Mercado Libre (MercadoLíder Platinum · +10 mil productos · +5 mil ventas)",
+        "en": "TopRepuestos · Official Mercado Libre Store (MercadoLíder Platinum · 10k+ products · 5k+ sales)"
       },
+      "companies": [
+        {
+          "name": "TopRepuestos",
+          "url": "https://www.mercadolibre.cl/tienda/top-repuestos",
+          "logo": "assets/logos/toprepuestos.png"
+        }
+      ],
       "problem": {
         "es": "La carga de compatibilidades y el control del catálogo eran manuales, con errores y devoluciones.",
         "en": "Compatibility loading and catalog control were manual, causing errors and returns."
@@ -67,8 +81,8 @@
         "en": "Full-stack developer: end-to-end design and development of automations with the Mercado Libre API."
       },
       "impact": {
-        "es": "En uso diario por 2 operadores del catálogo: automatiza la carga de compatibilidades técnicas vía Mercado Libre API con revisión humana, reduciendo errores manuales y dando visibilidad operacional.",
-        "en": "In daily use by 2 catalog operators: automates technical compatibility publishing via Mercado Libre API with human review, reducing manual errors and providing operational visibility."
+        "es": "En uso diario por 2 operadores del catálogo: permitió liberar más de 8.000 publicaciones restringidas por Mercado Libre, destrabando un cuello de botella operacional y ampliando el catálogo disponible para venta. Automatiza la carga de compatibilidades vía API con revisión humana, reduciendo errores manuales y dando visibilidad operacional.",
+        "en": "In daily use by 2 catalog operators: unblocked 8,000+ listings restricted by Mercado Libre, removing a key operational bottleneck and expanding active sales inventory. Automates technical compatibility publishing via API with human review, reducing manual errors and providing operational visibility."
       },
       "challenge": {
         "es": "Gestionar más de 20.000 publicaciones vía API respetando los límites de tasa de Mercado Libre, construyendo una cola de trabajos asíncrona con reintentos exponenciales y procesamiento idempotente para evitar pérdida de datos.",
@@ -106,9 +120,21 @@
         "en": "Production system for a steel rebar fabrication plant"
       },
       "context": {
-        "es": "Empresa mediana, fabricación de armaduras de acero para la construcción",
-        "en": "Mid-sized company, steel rebar fabrication for construction"
+        "es": "Fullacero & ATC Acero · Planta de fabricación de armaduras de acero para la construcción",
+        "en": "Fullacero & ATC Acero · Steel rebar fabrication plant for construction"
       },
+      "companies": [
+        {
+          "name": "Fullacero",
+          "url": "https://fullacero.cl/",
+          "logo": "assets/logos/fullacero.png"
+        },
+        {
+          "name": "ATC Acero",
+          "url": "https://atcacero.cl/",
+          "logo": "assets/logos/atcacero.png"
+        }
+      ],
       "problem": {
         "es": "La planta dependía de un software de escritorio con licencia por vencer para despiezar, producir y despachar.",
         "en": "The plant relied on licensed desktop software, close to expiring, to detail, produce and ship rebar."
@@ -118,8 +144,8 @@
         "en": "Full-stack developer: architecture, calculation engine, API, interface and deployment."
       },
       "impact": {
-        "es": "En producción en planta desde oct 2026, con al menos 5 operadores y jefaturas usando el sistema: unifica el flujo del despiece al despacho, con cálculos validados contra casos reales.",
-        "en": "In production at the plant since Oct 2026, with at least 5 operators and managers using the system: unifies the workflow from detailing to shipping, with calculations validated against real cases."
+        "es": "En producción en planta desde oct 2026 con 7 operadores activos y jefaturas: unifica el flujo del despiece al despacho, con cálculos validados contra casos reales.",
+        "en": "In production at the plant since Oct 2026 with 7 active operators and managers: unifies the workflow from detailing to shipping, with calculations validated against real cases."
       },
       "challenge": {
         "es": "Modelar la normativa y fórmulas geométricas del rubro para diseñar un motor de cálculo desde cero, validándolo con una batería de pruebas automatizadas contra despieces históricos reales de la planta antes de pasar a producción.",
@@ -192,9 +218,16 @@
         "en": "Field collections and expense reporting platform"
       },
       "context": {
-        "es": "Grupo empresarial mediano, distribución comercial",
-        "en": "Mid-sized business group, commercial distribution"
+        "es": "Holding Automarco · Grupo empresarial de distribución comercial",
+        "en": "Holding Automarco · Commercial distribution business group"
       },
+      "companies": [
+        {
+          "name": "Holding Automarco",
+          "url": "https://www.holdingautomarco.com/",
+          "logo": "assets/logos/holdingautomarco.png"
+        }
+      ],
       "problem": {
         "es": "Cobros y rendiciones dependían de comprobantes físicos y se digitaban varias veces a mano.",
         "en": "Collections and expense reports relied on paper receipts and were re-entered by hand several times."

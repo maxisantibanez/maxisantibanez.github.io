@@ -90,15 +90,17 @@
   const NODE_COLOR = "#111111";   // texto principal, máximo contraste
   const EDGE_COLOR = "#BBBBBB";   // gris medio, no compite con los nodos
 
-  // Grilla: 4 columnas × 3 filas; viewBox con margen generoso para las etiquetas
-  // Columna central fila media → coordenadas absolutas
+  // Grilla adaptable (3 o 4 columnas × 3 filas) con margen generoso para las etiquetas
   const ARCH_W = 500;
   const ARCH_H = 140;
-  const COL_X = [60, 195, 325, 445];   // x centros por columna
-  const ROW_Y = [36, 70, 104];          // y centros por fila
+  const COL_X_3 = [90, 250, 410];          // centrado cuando hay 3 columnas (x: 0..2)
+  const COL_X_4 = [68, 196, 324, 442];     // 4 columnas (x: 0..3)
+  const ROW_Y = [36, 70, 104];             // y centros por fila
 
   function archDiagram(arch) {
     const nodeMap = new Map(arch.nodes.map((n) => [n.id, n]));
+    const maxCol = Math.max(...arch.nodes.map((n) => n.x));
+    const COL_X = maxCol <= 2 ? COL_X_3 : COL_X_4;
 
     const root = svg("svg", {
       class: "arch-svg",
@@ -132,12 +134,14 @@
 
       const g = svg("g", { class: "arch-node" });
 
-      // Círculo del nodo
+      // Círculo del nodo con halo blanco para separar limpiamente las aristas
       g.append(svg("circle", {
         cx,
         cy,
-        r: 5,
+        r: 5.5,
         fill: NODE_COLOR,
+        stroke: "#FFFFFF",
+        "stroke-width": "2",
         class: "arch-dot",
       }));
 
@@ -159,7 +163,7 @@
       root.append(g);
     });
 
-    return root;
+    return el("figure", { class: "arch-figure" }, root);
   }
 
   // Fallback: diagrama lineal legacy (para proyectos sin arch)
@@ -181,6 +185,28 @@
 
   /* ---------- Proyectos ---------- */
 
+  function companyLogos(companies) {
+    return el("div", { class: "case-clients", "aria-label": t("case.companies") }, companies.map((c) => {
+      const img = el("img", {
+        src: c.logo,
+        alt: c.name,
+        decoding: "async",
+      });
+      if (!c.url) return el("span", { class: "client-logo" }, img);
+      return el("a", {
+        class: "client-logo",
+        href: c.url,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        title: c.name,
+        "aria-label": `${c.name} — ${t("case.visitCompany")}`,
+      }, [
+        img,
+        el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+      ]);
+    }));
+  }
+
   function stackList(items) {
     return el("ul", { class: "stack", "aria-label": t("case.stack") }, items.map((s) => el("li", { text: s })));
   }
@@ -200,6 +226,7 @@
         el("div", { class: "item-body" }, [
           el("h3", { class: "item-title", id: titleId, text: tr(p.title) }),
           el("p", { class: "item-context", text: tr(p.context) }),
+          p.companies?.length ? companyLogos(p.companies) : null,
           el("dl", { class: "case-fields" }, [
             field("case.problem", p.problem),
             field("case.role", p.role),
