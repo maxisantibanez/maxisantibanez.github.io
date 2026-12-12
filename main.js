@@ -442,8 +442,11 @@
         loadJSON("data/projects.json"),
       ]);
     } catch (error) {
-      console.warn("No se pudo cargar el contenido:", error);
-      document.getElementById("load-error").hidden = false;
+      // El HTML ya viene pre-renderizado en español para SEO y lectura sin servidor:
+      // si fetch falla (p. ej. abriendo file://), mantenemos el contenido estático intacto.
+      console.warn("Usando contenido estático pre-renderizado:", error);
+      setupCvViewer();
+      setupActiveNav();
       return;
     }
     state.lang = readStoredLang() ?? "es";

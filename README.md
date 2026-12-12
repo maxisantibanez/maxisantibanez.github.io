@@ -17,10 +17,15 @@ Vanilla HTML + CSS + JavaScript. Sin frameworks ni bundlers: una sola página qu
 
 ```
 .
-├── index.html          # Markup estático + shell de la app
-├── main.js             # Toda la lógica: render, i18n, scrollspy, reloj, visor CV
+├── index.html          # HTML pre-renderizado (SEO + IA) e hidratado en cliente
+├── main.js             # Cambio ES/EN, scrollspy, reloj y visor CV
 ├── styles.css          # Diseño completo (custom properties, responsive, animaciones)
+├── llms.txt            # Resumen estructurado para buscadores IA (ChatGPT, Claude, Perplexity)
+├── robots.txt          # Permisos explícitos para crawlers web e IA
+├── sitemap.xml         # Sitemap XML
 ├── cv.pdf              # CV descargable
+├── scripts/
+│   └── prerender.mjs   # Sincroniza index.html, JSON-LD, llms.txt y sitemap.xml desde data/
 └── data/
     ├── i18n.json       # Textos en ES / EN (hero, nav, labels)
     └── projects.json   # Proyectos: work, internship, openSource, otherJobs
@@ -70,6 +75,12 @@ Edita `data/projects.json`. Cada proyecto de trabajo (`work` / `internship`) ace
 **Grilla**: `x` 0–3 (columnas izq→der), `y` 0–2 (filas top→bottom).
 
 Para ocultar un proyecto sin borrarlo agrega `"hidden": true`.
+
+Después de editar `data/projects.json` o `data/i18n.json`, actualiza el HTML estático, JSON-LD y `llms.txt` ejecutando:
+
+```bash
+node scripts/prerender.mjs
+```
 
 ## Deploy
 
