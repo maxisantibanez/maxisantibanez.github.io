@@ -235,8 +235,8 @@
       "hidden": false
     },
     {
-      "id": "harmonic-lab",
-      "title": "Harmonic Lab",
+      "id": "lofi-media",
+      "title": "lofi media",
       "description": {
         "es": "Groovebox y laboratorio armónico Lo-Fi / Jazz en el navegador: progresiones de 16 pads con voice leading automático, secuenciador de batería con carga de samples propios, grabación melódica bloqueada a escala, visualizador 3D reactivo al audio y exportación MIDI multipista directo al DAW.",
         "en": "Browser-based Lo-Fi / Jazz groovebox and harmonic lab: 16-pad chord progressions with automatic voice leading, 16-step drum sequencer with custom sample loading, scale-locked melody recording, audio-reactive 3D visualizer, and 4-track MIDI export for DAWs."
