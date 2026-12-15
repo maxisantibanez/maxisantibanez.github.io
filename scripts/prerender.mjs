@@ -319,13 +319,6 @@ ${buildJsonLd()}
         <section class="section is-first" id="about" aria-labelledby="about-title">
           <h2 class="section-title" id="about-title"><span class="section-num">(01)</span> <span data-i18n="about.title">${esc(es["about.title"])}</span></h2>
           <p class="about-text" data-i18n="about.body">${esc(es["about.body"])}</p>
-          <div class="about-highlights">
-            <a class="oss-award" href="https://supabase.com/builderday/city/santiago" target="_blank" rel="noopener noreferrer">
-              <span class="award-dot" aria-hidden="true"></span>
-              <span data-i18n="about.award">${esc(es["about.award"])}</span>
-              <span class="client-ext" aria-hidden="true">↗</span>
-            </a>
-          </div>
         </section>
 
         <section class="section" id="work" aria-labelledby="work-title">

@@ -742,18 +742,6 @@ a.oss-award:focus-visible {
   text-wrap: pretty;
 }
 
-.about-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem;
-  margin-top: 1.25rem;
-}
-
-.about-highlights .oss-award {
-  margin-top: 0;
-}
-
 .contact-lead {
   margin-top: 1.5rem;
   max-width: 48ch;
