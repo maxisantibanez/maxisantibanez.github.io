@@ -25,7 +25,7 @@ Estudio cuarto año de Ingeniería Civil en Informática y Telecomunicaciones en
 - **Reto técnico (Lo difícil)**: Diseñar la arquitectura de un ERP/CRM para toda la operación interna (cotizaciones, confección y stock físico) y sincronizarlo con Odoo, acotando este último a la venta web para evitar descalces de inventario.
 - **Arquitectura y tecnologías**: Next.js Portal B2B, Laravel ERP API, MySQL, Odoo (ventas web), TypeScript, Docker
 
-### Automatización de catálogo y compatibilidades para Mercado Libre (Sep 2026 – presente)
+### Automatización de catálogo y compatibilidades para Mercado Libre (Sep – Nov 2026)
 - **Empresa / Contexto**: TopRepuestos · Tienda oficial en Mercado Libre (MercadoLíder Platinum · +10 mil productos · +5 mil ventas) — [TopRepuestos](https://www.mercadolibre.cl/tienda/top-repuestos)
 - **Problema**: La carga de compatibilidades y el control del catálogo eran manuales, con errores y devoluciones.
 - **Rol**: Desarrollador full stack: diseño y desarrollo completo de automatizaciones con Mercado Libre API.
