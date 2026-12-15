@@ -93,9 +93,19 @@ function renderOssHtml(list) {
     const isPlaceholder = !p.repo || /^\[.*\]$/.test(p.repo.trim());
     const titleHtml = isPlaceholder
       ? `<span>${esc(p.title)} <span class="pending">(${esc(es["oss.pending"])})</span></span>`
-      : `<a class="oss-link" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(`${p.title}. ${es["oss.repo"]}`)}"><span>${esc(p.title)}</span><span class="arrow" aria-hidden="true">↗</span></a>`;
+      : `<a class="oss-link" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(`${p.title} — ${es["oss.repo"]}`)}"><span>${esc(p.title)}</span><span class="arrow" aria-hidden="true">↗</span></a>`;
 
-    return `<li><article class="oss-item"><p class="item-year">${esc(tr(p.year))}</p><div class="item-body"><h3 class="item-title">${titleHtml}</h3><p class="oss-desc">${esc(tr(p.description))}</p>${renderStack(p.stack)}</div></article></li>`;
+    const awardHtml = p.award
+      ? (p.award.url
+        ? `<a class="oss-award" href="${esc(p.award.url)}" target="_blank" rel="noopener noreferrer"><span class="award-dot" aria-hidden="true"></span><span>${esc(tr(p.award.label))}</span><span class="client-ext" aria-hidden="true">↗</span></a>`
+        : `<span class="oss-award"><span class="award-dot" aria-hidden="true"></span><span>${esc(tr(p.award.label))}</span></span>`)
+      : "";
+
+    const actionsHtml = p.demo
+      ? `<div class="oss-actions"><a class="oss-action" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.demo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>${!isPlaceholder ? `<a class="oss-action" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.repo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>` : ""}</div>`
+      : "";
+
+    return `<li><article class="oss-item"><p class="item-year">${esc(tr(p.year))}</p><div class="item-body"><h3 class="item-title">${titleHtml}</h3>${awardHtml}<p class="oss-desc">${esc(tr(p.description))}</p>${actionsHtml}${renderStack(p.stack)}</div></article></li>`;
   }).join("\n            ");
 }
 
@@ -141,6 +151,8 @@ function buildJsonLd() {
     name: p.title,
     description: tr(p.description, "es"),
     codeRepository: p.repo,
+    ...(p.demo ? { url: p.demo } : {}),
+    ...(p.award ? { award: tr(p.award.label, "es") } : {}),
     programmingLanguage: p.stack ?? [],
     author: { "@id": `${SITE_URL}/#person` },
   }));
@@ -377,8 +389,11 @@ function buildLlmsTxt() {
     ].join("\n");
   };
 
-  const formatOss = (p) =>
-    `- **[${p.title}](${p.repo})** (${tr(p.year, "es")}): ${tr(p.description, "es")} Stack: ${(p.stack ?? []).join(", ")}.`;
+  const formatOss = (p) => {
+    const award = p.award ? ` — **Premio**: [${tr(p.award.label, "es")}](${p.award.url})` : "";
+    const demo = p.demo ? ` — Demo: ${p.demo}` : "";
+    return `- **[${p.title}](${p.repo})** (${tr(p.year, "es")})${award}${demo}: ${tr(p.description, "es")} Stack: ${(p.stack ?? []).join(", ")}.`;
+  };
 
   const formatJob = (j) =>
     `- **${tr(j.year, "es")}** · ${tr(j.title, "es")} — ${tr(j.place, "es")}`;

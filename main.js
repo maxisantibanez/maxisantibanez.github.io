@@ -254,17 +254,62 @@
           href: p.repo,
           target: "_blank",
           rel: "noopener",
-          "aria-label": `${p.title}. ${t("oss.repo")}`,
+          "aria-label": `${p.title} — ${t("oss.repo")}`,
         }, [
           el("span", { text: p.title }),
           el("span", { class: "arrow", "aria-hidden": "true", text: "↗" }),
         ]);
 
+      const awardNode = p.award
+        ? (p.award.url
+          ? el("a", {
+            class: "oss-award",
+            href: p.award.url,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          }, [
+            el("span", { class: "award-dot", "aria-hidden": "true" }),
+            el("span", { text: tr(p.award.label) }),
+            el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+          ])
+          : el("span", { class: "oss-award" }, [
+            el("span", { class: "award-dot", "aria-hidden": "true" }),
+            el("span", { text: tr(p.award.label) }),
+          ]))
+        : null;
+
+      const linksRow = p.demo
+        ? el("div", { class: "oss-actions" }, [
+          el("a", {
+            class: "oss-action",
+            href: p.demo,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          }, [
+            el("span", { text: t("oss.demo") }),
+            el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+          ]),
+          !isPlaceholder(p.repo)
+            ? el("a", {
+              class: "oss-action",
+              href: p.repo,
+              target: "_blank",
+              rel: "noopener noreferrer",
+            }, [
+              el("span", { text: t("oss.repo") }),
+              el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+            ])
+            : null,
+        ])
+        : null;
+
       return el("li", {}, el("article", { class: "oss-item" }, [
         el("p", { class: "item-year", text: tr(p.year) }),
         el("div", { class: "item-body" }, [
           el("h3", { class: "item-title" }, title),
+          awardNode,
           el("p", { class: "oss-desc", text: tr(p.description) }),
+          linksRow,
           p.stack?.length ? stackList(p.stack) : null,
         ]),
       ]));

@@ -647,9 +647,66 @@ a.client-logo:focus-visible .client-ext {
 }
 
 .oss-desc {
-  margin-top: 0.375rem;
+  margin-top: 0.5rem;
   max-width: 60ch;
   color: var(--muted);
+  text-wrap: pretty;
+}
+
+.oss-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+a.oss-award:hover,
+a.oss-award:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.award-dot {
+  width: 0.425rem;
+  height: 0.425rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.oss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.oss-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.1rem;
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+
+.oss-action:hover,
+.oss-action:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .pending {
