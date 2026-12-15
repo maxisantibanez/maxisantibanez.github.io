@@ -3,12 +3,12 @@
     {
       "id": "erp-portal-b2b-indumentaria",
       "title": {
-        "es": "ERP y portal B2B para indumentaria institucional",
-        "en": "ERP and B2B portal for institutional apparel"
+        "es": "ERP operativo y portal B2B para indumentaria institucional",
+        "en": "Operational ERP and B2B portal for institutional apparel"
       },
       "context": {
-        "es": "TiendaBomberos · Venta y confección de indumentaria institucional",
-        "en": "TiendaBomberos · Institutional apparel sales and manufacturing"
+        "es": "TiendaBomberos: venta y confección de indumentaria institucional",
+        "en": "TiendaBomberos: institutional apparel sales and manufacturing"
       },
       "companies": [
         {
@@ -18,20 +18,20 @@
         }
       ],
       "problem": {
-        "es": "Cotizaciones, producción, inventario y pedidos institucionales se gestionaban por separado.",
-        "en": "Quotes, production, inventory and institutional orders were managed separately."
+        "es": "Las cotizaciones, el taller de confección, la bodega y los pedidos de compañías de bomberos se llevaban por separado, entre planillas y papel.",
+        "en": "Quotes, the sewing workshop, warehouse stock, and fire department orders were tracked separately across spreadsheets and paper."
       },
       "role": {
-        "es": "Desarrollador full stack (foco en backend y arquitectura) en un equipo de dos: diseño del ERP/CRM operativo, motor de inventario, sincronización con Odoo para ventas web y portales B2B.",
-        "en": "Full-stack developer (backend & architecture focus) in a two-person team: operational ERP/CRM design, inventory engine, Odoo sync for web sales, and B2B portals."
+        "es": "Backend y arquitectura en un equipo de dos: diseñé el ERP/CRM interno, el motor de reservas de stock, los portales B2B y la sincronización con Odoo.",
+        "en": "Backend and architecture in a two-person team: designed the internal ERP/CRM, stock reservation engine, B2B portals, and Odoo sync."
       },
       "impact": {
-        "es": "En uso activo por más de 10 personas entre ventas, inventario y confección: centraliza la operación interna en el ERP propio y sincroniza stock con Odoo, con trazabilidad de cada movimiento.",
-        "en": "Actively used by 10+ staff across sales, inventory, and manufacturing: centralizes internal operations in the custom ERP while syncing stock with Odoo, with full movement traceability."
+        "es": "Lo usan a diario más de 10 personas entre ventas, bodega y taller. Toda la operación interna pasa por el ERP propio, con cada movimiento de inventario trazado y sincronizado con la tienda web.",
+        "en": "Used daily by 10+ people across sales, warehouse, and the workshop. Internal operations run through the custom ERP, with every stock move tracked and synced to the online store."
       },
       "challenge": {
-        "es": "Diseñar la arquitectura de un ERP/CRM para toda la operación interna (cotizaciones, confección y stock físico) y sincronizarlo con Odoo, acotando este último a la venta web para evitar descalces de inventario.",
-        "en": "Architecting a custom ERP/CRM for internal operations (quoting, manufacturing, physical inventory) and synchronizing with Odoo, isolating Odoo to web sales to prevent inventory mismatches."
+        "es": "Separar responsabilidades sin romper el stock: dejamos Odoo solo para el e-commerce y construimos el ERP propio como fuente de verdad para confección, cotizaciones y bodega física, sincronizando ambos sin vender dos veces la misma prenda.",
+        "en": "Splitting responsibilities without breaking inventory: we kept Odoo strictly for e-commerce and built the custom ERP as the source of truth for manufacturing, quotes, and physical stock, syncing both without double-selling items."
       },
       "stack": [
         "TypeScript",
@@ -42,20 +42,20 @@
         "en": "Dec 2025 – present"
       },
       "modality": {
-        "es": "Freelance · evolutivo",
-        "en": "Freelance · ongoing"
+        "es": "Freelance / evolutivo",
+        "en": "Freelance / ongoing"
       },
       "arch": {
         "nodes": [
-          { "id": "b2b",  "label": { "es": "Next.js Portal B2B", "en": "Next.js B2B Portal" }, "x": 0, "y": 1, "layer": "frontend" },
-          { "id": "api",  "label": { "es": "Laravel ERP API",    "en": "Laravel ERP API"    }, "x": 1, "y": 1, "layer": "api"      },
-          { "id": "db",   "label": { "es": "MySQL",              "en": "MySQL"              }, "x": 2, "y": 2, "layer": "db"       },
-          { "id": "odoo", "label": { "es": "Odoo (ventas web)",  "en": "Odoo (web sales)"   }, "x": 2, "y": 0, "layer": "ext"      }
+          { "id": "b2b",  "label": { "es": "Portal B2B (Next.js)", "en": "B2B Portal (Next.js)" }, "x": 0, "y": 1, "layer": "frontend" },
+          { "id": "api",  "label": { "es": "Laravel ERP API",      "en": "Laravel ERP API"      }, "x": 1, "y": 1, "layer": "api"      },
+          { "id": "odoo", "label": { "es": "Odoo (ventas web)",    "en": "Odoo (web sales)"     }, "x": 2, "y": 0, "layer": "ext"      },
+          { "id": "db",   "label": { "es": "MySQL",                "en": "MySQL"                }, "x": 2, "y": 2, "layer": "db"       }
         ],
         "edges": [
           { "from": "b2b", "to": "api"  },
-          { "from": "api", "to": "db"   },
-          { "from": "api", "to": "odoo" }
+          { "from": "api", "to": "odoo" },
+          { "from": "api", "to": "db"   }
         ]
       }
     },
@@ -66,8 +66,8 @@
         "en": "Catalog and compatibility automation for Mercado Libre"
       },
       "context": {
-        "es": "TopRepuestos · Tienda oficial en Mercado Libre (MercadoLíder Platinum · +10 mil productos · +5 mil ventas)",
-        "en": "TopRepuestos · Official Mercado Libre Store (MercadoLíder Platinum · 10k+ products · 5k+ sales)"
+        "es": "TopRepuestos: tienda oficial en Mercado Libre (MercadoLíder Platinum, +10.000 productos)",
+        "en": "TopRepuestos: official Mercado Libre Store (MercadoLíder Platinum, 10,000+ products)"
       },
       "companies": [
         {
@@ -77,20 +77,20 @@
         }
       ],
       "problem": {
-        "es": "La carga de compatibilidades y el control del catálogo eran manuales, con errores y devoluciones.",
-        "en": "Compatibility loading and catalog control were manual, causing errors and returns."
+        "es": "Tenían miles de repuestos frenados o con devoluciones porque cargar las compatibilidades vehiculares a mano en Mercado Libre era lento y propenso a errores.",
+        "en": "Thousands of auto parts were restricted or returned because uploading vehicle compatibilities by hand on Mercado Libre was too slow and error-prone."
       },
       "role": {
-        "es": "Desarrollador full stack (foco en backend e integraciones): arquitectura y desarrollo completo del pipeline de automatización con Mercado Libre API.",
-        "en": "Full-stack developer (backend & integrations focus): end-to-end architecture and development of the Mercado Libre API automation pipeline."
+        "es": "Diseño y desarrollo completo del sistema de ingesta, cruce de catálogos y publicación automática contra la API de Mercado Libre.",
+        "en": "End-to-end design and development of the ingestion, catalog matching, and automated publishing pipeline over the Mercado Libre API."
       },
       "impact": {
-        "es": "En uso diario por 2 operadores del catálogo: permitió liberar más de 8.000 publicaciones restringidas por Mercado Libre, destrabando un cuello de botella operacional y ampliando el catálogo disponible para venta. Automatiza la carga de compatibilidades vía API con revisión humana, reduciendo errores manuales y dando visibilidad operacional.",
-        "en": "In daily use by 2 catalog operators: unblocked 8,000+ listings restricted by Mercado Libre, removing a key operational bottleneck and expanding active sales inventory. Automates technical compatibility publishing via API with human review, reducing manual errors and providing operational visibility."
+        "es": "Permitió destrabar y publicar más de 8.000 anuncios que Mercado Libre tenía restringidos. Hoy 2 operadores manejan el catálogo desde un panel con revisión rápida antes de impactar las publicaciones reales.",
+        "en": "Unblocked and published over 8,000 listings previously restricted by Mercado Libre. Two operators now run the catalog from a review dashboard before changes hit live listings."
       },
       "challenge": {
-        "es": "Gestionar más de 20.000 publicaciones vía API respetando los límites de tasa de Mercado Libre, construyendo una cola de trabajos asíncrona con reintentos exponenciales y procesamiento idempotente para evitar pérdida de datos.",
-        "en": "Managing 20,000+ listings via API within Mercado Libre rate limits, building an asynchronous job queue with exponential backoff and idempotent processing to prevent data loss."
+        "es": "Procesar más de 20.000 publicaciones sin chocar con los rate limits de Mercado Libre: armé una cola asíncrona en Laravel con backoff exponencial y trabajos idempotentes para poder reintentar lotes caídos sin duplicar ni perder datos.",
+        "en": "Processing 20,000+ listings without hitting Mercado Libre's rate limits: built an async job queue in Laravel with exponential backoff and idempotent workers so failed batches could retry safely."
       },
       "stack": [
         "Inertia.js",
@@ -106,11 +106,11 @@
       },
       "arch": {
         "nodes": [
-          { "id": "meli",   "label": { "es": "Mercado Libre API", "en": "Mercado Libre API" }, "x": 0, "y": 1, "layer": "ext", "labelPos": "top" },
+          { "id": "meli",   "label": { "es": "Mercado Libre API", "en": "Mercado Libre API" }, "x": 0, "y": 1, "layer": "ext"      },
           { "id": "worker", "label": { "es": "Laravel worker",    "en": "Laravel worker"    }, "x": 1, "y": 1, "layer": "api"      },
           { "id": "cache",  "label": { "es": "Caché DB",          "en": "Cache DB"          }, "x": 2, "y": 0, "layer": "db"       },
           { "id": "mysql",  "label": { "es": "MySQL",             "en": "MySQL"             }, "x": 2, "y": 2, "layer": "db"       },
-          { "id": "dash",   "label": { "es": "Dashboard React",   "en": "React dashboard"   }, "x": 3, "y": 1, "layer": "frontend" }
+          { "id": "dash",   "label": { "es": "Panel React",       "en": "React panel"       }, "x": 3, "y": 1, "layer": "frontend" }
         ],
         "edges": [
           { "from": "meli",   "to": "worker" },
@@ -124,12 +124,12 @@
     {
       "id": "sistema-produccion-armaduras",
       "title": {
-        "es": "Sistema de producción para una planta de armaduras de acero",
+        "es": "Sistema de producción para planta de armaduras de acero",
         "en": "Production system for a steel rebar fabrication plant"
       },
       "context": {
-        "es": "Fullacero & ATC Acero · Planta de fabricación de armaduras de acero para la construcción",
-        "en": "Fullacero & ATC Acero · Steel rebar fabrication plant for construction"
+        "es": "Fullacero y ATC Acero: planta de corte y doblado de fierro para construcción",
+        "en": "Fullacero & ATC Acero: rebar cutting and bending plant for construction"
       },
       "companies": [
         {
@@ -144,20 +144,20 @@
         }
       ],
       "problem": {
-        "es": "La planta dependía de un software de escritorio con licencia por vencer para despiezar, producir y despachar.",
-        "en": "The plant relied on licensed desktop software, close to expiring, to detail, produce and ship rebar."
+        "es": "Toda la planta dependía de un programa de escritorio antiguo con licencia a punto de vencer para calcular el despiece de planos, mandar a corte y despachar.",
+        "en": "The entire plant depended on aging desktop software with an expiring license to detail structural drawings, schedule cutting, and ship orders."
       },
       "role": {
-        "es": "Desarrollador full stack (foco en backend y motor de cálculo): arquitectura, motor geométrico, API, interfaz de planta y despliegue.",
-        "en": "Full-stack developer (backend & calculation engine focus): architecture, geometric engine, API, plant interface, and deployment."
+        "es": "Desarrollo completo, con foco en el motor geométrico de cálculo, la API en NestJS, la generación de etiquetas para planta y la interfaz web.",
+        "en": "End-to-end development, focused on the geometric calculation engine, NestJS API, shop-floor PDF label generation, and web UI."
       },
       "impact": {
-        "es": "En producción en planta desde oct 2026 con 7 operadores activos y jefaturas: unifica el flujo del despiece al despacho, con cálculos validados contra casos reales.",
-        "en": "In production at the plant since Oct 2026 with 7 active operators and managers: unifies the workflow from detailing to shipping, with calculations validated against real cases."
+        "es": "En producción desde octubre de 2026: 7 operadores y jefes de planta lo usan todos los días para llevar las obras desde el plano hasta el camión de despacho.",
+        "en": "In production since October 2026: 7 operators and plant leads use it daily to take construction orders from structural drawings to the delivery truck."
       },
       "challenge": {
-        "es": "Modelar la normativa y fórmulas geométricas del rubro para diseñar un motor de cálculo desde cero, validándolo con una batería de pruebas automatizadas contra despieces históricos reales de la planta antes de pasar a producción.",
-        "en": "Modeling industry geometric formulas and structural standards to build a custom calculation engine from scratch, validated with automated test suites against historical plant detailing cases before entering production."
+        "es": "Traducir normas chilenas de hormigón armado y geometría de doblado a código: armé una batería de tests contra despieces históricos reales de la planta hasta que cada peso y largo cuadró al milímetro antes de apagar el software viejo.",
+        "en": "Translating structural rebar standards and bending geometry into code: built an automated test suite against real historical shop orders until every weight and cut length matched to the millimeter before retiring the old software."
       },
       "stack": [
         "TypeScript",
@@ -168,16 +168,16 @@
         "en": "Oct 2026 – present"
       },
       "modality": {
-        "es": "Freelance · evolutivo",
-        "en": "Freelance · ongoing"
+        "es": "Freelance / evolutivo",
+        "en": "Freelance / ongoing"
       },
       "arch": {
         "nodes": [
-          { "id": "ui",      "label": { "es": "React UI",         "en": "React UI"            }, "x": 0, "y": 1, "layer": "frontend" },
-          { "id": "api",     "label": { "es": "NestJS API",       "en": "NestJS API"          }, "x": 1, "y": 1, "layer": "api"      },
-          { "id": "engine",  "label": { "es": "Motor de cálculo", "en": "Calculation engine"  }, "x": 2, "y": 0, "layer": "api"      },
-          { "id": "db",      "label": { "es": "MySQL",            "en": "MySQL"               }, "x": 2, "y": 2, "layer": "db"       },
-          { "id": "labels",  "label": { "es": "Etiquetas PDF",    "en": "PDF labels"          }, "x": 3, "y": 0, "layer": "api"      }
+          { "id": "ui",     "label": { "es": "React UI",         "en": "React UI"           }, "x": 0, "y": 1, "layer": "frontend" },
+          { "id": "api",    "label": { "es": "NestJS API",       "en": "NestJS API"         }, "x": 1, "y": 1, "layer": "api"      },
+          { "id": "engine", "label": { "es": "Motor de cálculo", "en": "Calculation engine" }, "x": 2, "y": 0, "layer": "api"      },
+          { "id": "db",     "label": { "es": "MySQL",            "en": "MySQL"              }, "x": 2, "y": 2, "layer": "db"       },
+          { "id": "labels", "label": { "es": "Etiquetas PDF",    "en": "PDF labels"         }, "x": 3, "y": 0, "layer": "api"      }
         ],
         "edges": [
           { "from": "ui",     "to": "api"    },
@@ -194,14 +194,14 @@
       "title": "Comuna Lícita",
       "award": {
         "label": {
-          "es": "3.er lugar nacional · Supabase Builder Day Santiago 2026",
-          "en": "3rd Place National · Supabase Builder Day Santiago 2026"
+          "es": "3.er lugar nacional, Supabase Builder Day Santiago 2026",
+          "en": "3rd Place National, Supabase Builder Day Santiago 2026"
         },
         "url": "https://supabase.com/builderday/city/santiago"
       },
       "description": {
-        "es": "Explorador en tiempo real de Compras Ágiles municipales en la Región Metropolitana: ingesta en Python desde la API de Mercado Público con cola de consultas rate-limited, PostgreSQL con RLS y Realtime en Supabase, comparación entre comunas e inspección de adjudicaciones.",
-        "en": "Real-time explorer for municipal agile procurement across Santiago: Python ingestion and rate-limited detail queue over ChileCompra's API, Supabase PostgreSQL with RLS and Realtime, municipality comparisons, and award inspection."
+        "es": "Muestra cada Compra Ágil de las municipalidades de Santiago como una boleta clara para comparar comunas y revisar adjudicaciones. Un script en Python descarga datos de Mercado Público por ventanas horarias y atiende una cola con límite de tasa para no saturar la API oficial.",
+        "en": "Displays municipal agile purchases across Santiago as readable receipts to compare districts and inspect awards. Python workers ingest ChileCompra data in hourly windows and process a rate-limited detail queue."
       },
       "stack": [
         "Supabase",
@@ -219,8 +219,8 @@
       "id": "rueda",
       "title": "Rueda",
       "description": {
-        "es": "Screener de análisis fundamental para 30 acciones de la Bolsa de Santiago: pipeline ETL en Python automatizado con GitHub Actions para cierres históricos, estados financieros trimestrales y dividendos sobre Turso (SQLite), con desglose auditable del score y seguimiento de tesis en Next.js.",
-        "en": "Fundamental analysis screener for 30 Santiago Stock Exchange equities: automated Python ETL pipeline via GitHub Actions ingesting historical prices, quarterly financials, and dividends into Turso (SQLite), with auditable score breakdowns and thesis tracking in Next.js."
+        "es": "Screener de análisis fundamental para 30 acciones de la Bolsa de Santiago. Un proceso ETL en Python corre en GitHub Actions para actualizar 5 años de cierres, balances trimestrales y dividendos en Turso, y la web en Next.js muestra cada cálculo del score sin cajas negras.",
+        "en": "Fundamental analysis screener for 30 Santiago Stock Exchange equities. A Python ETL job on GitHub Actions updates 5 years of prices, quarterly financials, and dividends in Turso, with transparent score breakdowns in Next.js."
       },
       "stack": [
         "Next.js",
@@ -238,8 +238,8 @@
       "id": "lofi-media",
       "title": "lofi media",
       "description": {
-        "es": "Groovebox y laboratorio armónico Lo-Fi / Jazz en el navegador: progresiones de 16 pads con voice leading automático, secuenciador de batería con carga de samples propios, grabación melódica bloqueada a escala, visualizador 3D reactivo al audio y exportación MIDI multipista directo al DAW.",
-        "en": "Browser-based Lo-Fi / Jazz groovebox and harmonic lab: 16-pad chord progressions with automatic voice leading, 16-step drum sequencer with custom sample loading, scale-locked melody recording, audio-reactive 3D visualizer, and 4-track MIDI export for DAWs."
+        "es": "Groovebox Lo-Fi y laboratorio de armonía en el navegador para armar ideas musicales en menos de un minuto: 16 pads con conexión suave de acordes, batería con tus propios samples, grabación bloqueada a escala, visualizador 3D y exportación MIDI multipista directo a FL Studio o Ableton.",
+        "en": "Browser-based Lo-Fi groovebox and harmony lab for sketching tracks in under a minute: 16-pad voice-led chords, custom-sample drum sequencer, scale-locked recording, 3D audio visualizer, and 4-track MIDI export for DAWs."
       },
       "stack": [
         "TypeScript",
@@ -276,8 +276,8 @@
         "en": "Field collections and expense reporting platform"
       },
       "context": {
-        "es": "Holding Automarco · Grupo empresarial de distribución comercial",
-        "en": "Holding Automarco · Commercial distribution business group"
+        "es": "Holding Automarco: grupo empresarial de distribución comercial",
+        "en": "Holding Automarco: commercial distribution group"
       },
       "companies": [
         {
@@ -287,20 +287,20 @@
         }
       ],
       "problem": {
-        "es": "Cobros y rendiciones dependían de comprobantes físicos y se digitaban varias veces a mano.",
-        "en": "Collections and expense reports relied on paper receipts and were re-entered by hand several times."
+        "es": "Los vendedores rendían gastos y cobros con boletas en papel que después contabilidad tenía que volver a digitar a mano varias veces.",
+        "en": "Field sales reps submitted expenses and collections with paper receipts that accounting had to re-type by hand multiple times."
       },
       "role": {
-        "es": "Desarrollador full stack (foco en backend e integración contable) en mi práctica profesional.",
-        "en": "Full-stack developer (backend & accounting integration focus) during my internship."
+        "es": "Desarrollador en práctica profesional, encargado del backend en PHP/MySQL, la integración con Google Sheets y las vistas de terreno y cobranza.",
+        "en": "Software engineering intern owning the PHP/MySQL backend, Google Sheets integration, and the mobile field and collections views."
       },
       "impact": {
-        "es": "En uso: digitaliza la rendición de gastos de hasta 15 vendedores en terreno y centraliza la validación contable para 3 analistas de cobranza, con registro auditable.",
-        "en": "In production: digitizes expense reporting for up to 15 field reps and centralizes validation for 3 collections analysts with a full audit trail."
+        "es": "En uso por 3 analistas de cobranza y hasta 15 vendedores en ruta, dejando trazabilidad completa de cada comprobante y aprobación.",
+        "en": "Used by 3 collections analysts and up to 15 field reps on route, keeping a full audit trail of every receipt and approval."
       },
       "challenge": {
-        "es": "Conectar sistemas internos heterogéneos con Google Sheets como capa contable, implementando validación de duplicados y conciliación automática contra la planilla para evitar inconsistencias en las rendiciones de terreno.",
-        "en": "Connecting disparate internal systems with Google Sheets as the accounting layer, implementing duplicate detection and automated spreadsheet reconciliation to prevent discrepancies across field expense reports."
+        "es": "Contabilidad trabajaba sobre planillas vivas en Google Sheets que no podíamos eliminar: sincronicé la base MySQL con la API de Sheets agregando detección de boletas duplicadas y conciliación automática.",
+        "en": "Accounting relied on live Google Sheets that couldn't be replaced overnight: synced MySQL with the Sheets API while adding duplicate-receipt checks and automated reconciliation."
       },
       "stack": [
         "OAuth 2.0"
@@ -311,17 +311,17 @@
       },
       "arch": {
         "nodes": [
-          { "id": "app",    "label": { "es": "App terreno JS",     "en": "Field JS app"       }, "x": 0, "y": 1, "layer": "frontend" },
-          { "id": "api",    "label": { "es": "PHP API",            "en": "PHP API"            }, "x": 1, "y": 1, "layer": "api"      },
-          { "id": "db",     "label": { "es": "MySQL",              "en": "MySQL"              }, "x": 2, "y": 2, "layer": "db"       },
-          { "id": "sheets", "label": { "es": "Google Sheets API",  "en": "Google Sheets API"  }, "x": 2, "y": 0, "layer": "ext"      },
-          { "id": "panel",  "label": { "es": "Panel analistas",    "en": "Analyst panel"      }, "x": 3, "y": 1, "layer": "frontend" }
+          { "id": "app",    "label": { "es": "Web terreno (JS)",  "en": "Field web (JS)"    }, "x": 0, "y": 1, "layer": "frontend" },
+          { "id": "api",    "label": { "es": "PHP API",           "en": "PHP API"           }, "x": 1, "y": 1, "layer": "api"      },
+          { "id": "sheets", "label": { "es": "Google Sheets API", "en": "Google Sheets API" }, "x": 2, "y": 0, "layer": "ext"      },
+          { "id": "db",     "label": { "es": "MySQL",             "en": "MySQL"             }, "x": 2, "y": 2, "layer": "db"       },
+          { "id": "panel",  "label": { "es": "Panel cobranza",    "en": "Collections UI"    }, "x": 3, "y": 1, "layer": "frontend" }
         ],
         "edges": [
-          { "from": "app",    "to": "api"    },
-          { "from": "api",    "to": "db"     },
-          { "from": "api",    "to": "sheets" },
-          { "from": "api",    "to": "panel"  }
+          { "from": "app", "to": "api"    },
+          { "from": "api", "to": "sheets" },
+          { "from": "api", "to": "db"     },
+          { "from": "api", "to": "panel"  }
         ]
       }
     }

@@ -1,6 +1,6 @@
 # Maximiliano Santibáñez Hernández
 
-> Desarrollador backend · Integraciones, ERPs y automatización. Estudiante de 4.º año de Ingeniería Civil en Informática y Telecomunicaciones (UDP) con sistemas en producción en empresas de distintos rubros. Disponible para integrarme a equipos de ingeniería, roles backend y proyectos a medida.
+> Desarrollador backend e integraciones. Estudiante de 4.º año de Ingeniería Civil en Informática y Telecomunicaciones (UDP). Construyo ERPs, motores de cálculo e integraciones con APIs que hoy corren en producción. Santiago, Chile. Disponible para sumarme a equipos de ingeniería o tomar proyectos a medida (presencial, híbrido o remoto).
 
 - **Sitio web**: https://maxisantibanez.github.io/
 - **Ubicación**: Santiago, Chile
@@ -11,54 +11,54 @@
 
 ## Sobre mí
 
-Estudio cuarto año de Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales (Santiago, Chile). He diseñado y desplegado software para distintas empresas, desde ERPs a medida y motores de cálculo industrial hasta integraciones con APIs de alto volumen. Me enfoco en arquitectura backend, integridad de datos y automatización operativa, integrando agentes de IA para acelerar prototipado, documentación y pruebas, siempre revisando y validando el código antes de pasar a producción. Disponible en modalidad presencial, híbrida o remota.
+Estudio cuarto año en la Universidad Diego Portales. La mayor parte de mi experiencia viene de meterme en operaciones reales (una planta que corta y dobla fierro, una fábrica de ropa institucional, una tienda grande de repuestos en Mercado Libre), entender dónde se les traba el trabajo diario y escribir el software que lo resuelve. Me muevo cómodo en todo el stack, pero donde más rindo es en el backend: modelar reglas de negocio complejas, conectar sistemas que no fueron pensados para hablar entre sí y cuidar que los datos cuadren.
 
-*(English)*: I'm a fourth-year Computer and Telecommunications Engineering student at Universidad Diego Portales (Santiago, Chile). I have designed and deployed software for different companies, from custom ERPs and industrial calculation engines to high-volume API integrations. I focus on backend architecture, data integrity, and operational automation, using AI agents to accelerate prototyping, documentation, and testing while reviewing and validating every change before production. Available on-site, hybrid, or remote.
+*(English)*: I'm in my fourth year at Universidad Diego Portales. Most of my experience comes from stepping into real operations (a rebar fabrication plant, an institutional apparel manufacturer, a high-volume auto parts store on Mercado Libre), figuring out where daily work gets stuck, and writing the software that fixes it. I'm comfortable across the stack, though my main focus is backend work: modeling messy business rules, connecting systems that weren't built to talk to each other, and making sure the numbers match.
 
 ## Trabajo con empresas (Sistemas en producción)
 
-### ERP y portal B2B para indumentaria institucional (Dic 2025 – presente · Freelance · evolutivo)
-- **Empresa / Contexto**: TiendaBomberos · Venta y confección de indumentaria institucional — [TiendaBomberos](https://www.tiendabomberos.cl/)
-- **Problema**: Cotizaciones, producción, inventario y pedidos institucionales se gestionaban por separado.
-- **Rol**: Desarrollador full stack (foco en backend y arquitectura) en un equipo de dos: diseño del ERP/CRM operativo, motor de inventario, sincronización con Odoo para ventas web y portales B2B.
-- **Impacto**: En uso activo por más de 10 personas entre ventas, inventario y confección: centraliza la operación interna en el ERP propio y sincroniza stock con Odoo, con trazabilidad de cada movimiento.
-- **Reto técnico (Lo difícil)**: Diseñar la arquitectura de un ERP/CRM para toda la operación interna (cotizaciones, confección y stock físico) y sincronizarlo con Odoo, acotando este último a la venta web para evitar descalces de inventario.
-- **Arquitectura y tecnologías**: Next.js Portal B2B, Laravel ERP API, MySQL, Odoo (ventas web), TypeScript, Docker
+### ERP operativo y portal B2B para indumentaria institucional (Dic 2025 – presente — Freelance / evolutivo)
+- **Empresa**: TiendaBomberos: venta y confección de indumentaria institucional ([TiendaBomberos](https://www.tiendabomberos.cl/))
+- **Problema**: Las cotizaciones, el taller de confección, la bodega y los pedidos de compañías de bomberos se llevaban por separado, entre planillas y papel.
+- **Rol**: Backend y arquitectura en un equipo de dos: diseñé el ERP/CRM interno, el motor de reservas de stock, los portales B2B y la sincronización con Odoo.
+- **Resultado**: Lo usan a diario más de 10 personas entre ventas, bodega y taller. Toda la operación interna pasa por el ERP propio, con cada movimiento de inventario trazado y sincronizado con la tienda web.
+- **Lo difícil**: Separar responsabilidades sin romper el stock: dejamos Odoo solo para el e-commerce y construimos el ERP propio como fuente de verdad para confección, cotizaciones y bodega física, sincronizando ambos sin vender dos veces la misma prenda.
+- **Arquitectura y tecnologías**: Portal B2B (Next.js), Laravel ERP API, Odoo (ventas web), MySQL, TypeScript, Docker
 
-### Automatización de catálogo y compatibilidades para Mercado Libre (Sep – Nov 2026 · Proyecto por encargo)
-- **Empresa / Contexto**: TopRepuestos · Tienda oficial en Mercado Libre (MercadoLíder Platinum · +10 mil productos · +5 mil ventas) — [TopRepuestos](https://www.mercadolibre.cl/tienda/top-repuestos)
-- **Problema**: La carga de compatibilidades y el control del catálogo eran manuales, con errores y devoluciones.
-- **Rol**: Desarrollador full stack (foco en backend e integraciones): arquitectura y desarrollo completo del pipeline de automatización con Mercado Libre API.
-- **Impacto**: En uso diario por 2 operadores del catálogo: permitió liberar más de 8.000 publicaciones restringidas por Mercado Libre, destrabando un cuello de botella operacional y ampliando el catálogo disponible para venta. Automatiza la carga de compatibilidades vía API con revisión humana, reduciendo errores manuales y dando visibilidad operacional.
-- **Reto técnico (Lo difícil)**: Gestionar más de 20.000 publicaciones vía API respetando los límites de tasa de Mercado Libre, construyendo una cola de trabajos asíncrona con reintentos exponenciales y procesamiento idempotente para evitar pérdida de datos.
-- **Arquitectura y tecnologías**: Mercado Libre API, Laravel worker, Caché DB, MySQL, Dashboard React, Inertia.js, AWS
+### Automatización de catálogo y compatibilidades para Mercado Libre (Sep – Nov 2026 — Proyecto por encargo)
+- **Empresa**: TopRepuestos: tienda oficial en Mercado Libre (MercadoLíder Platinum, +10.000 productos) ([TopRepuestos](https://www.mercadolibre.cl/tienda/top-repuestos))
+- **Problema**: Tenían miles de repuestos frenados o con devoluciones porque cargar las compatibilidades vehiculares a mano en Mercado Libre era lento y propenso a errores.
+- **Rol**: Diseño y desarrollo completo del sistema de ingesta, cruce de catálogos y publicación automática contra la API de Mercado Libre.
+- **Resultado**: Permitió destrabar y publicar más de 8.000 anuncios que Mercado Libre tenía restringidos. Hoy 2 operadores manejan el catálogo desde un panel con revisión rápida antes de impactar las publicaciones reales.
+- **Lo difícil**: Procesar más de 20.000 publicaciones sin chocar con los rate limits de Mercado Libre: armé una cola asíncrona en Laravel con backoff exponencial y trabajos idempotentes para poder reintentar lotes caídos sin duplicar ni perder datos.
+- **Arquitectura y tecnologías**: Mercado Libre API, Laravel worker, Caché DB, MySQL, Panel React, Inertia.js, AWS
 
-### Sistema de producción para una planta de armaduras de acero (Oct 2026 – presente · Freelance · evolutivo)
-- **Empresa / Contexto**: Fullacero & ATC Acero · Planta de fabricación de armaduras de acero para la construcción — [Fullacero](https://fullacero.cl/), [ATC Acero](https://atcacero.cl/)
-- **Problema**: La planta dependía de un software de escritorio con licencia por vencer para despiezar, producir y despachar.
-- **Rol**: Desarrollador full stack (foco en backend y motor de cálculo): arquitectura, motor geométrico, API, interfaz de planta y despliegue.
-- **Impacto**: En producción en planta desde oct 2026 con 7 operadores activos y jefaturas: unifica el flujo del despiece al despacho, con cálculos validados contra casos reales.
-- **Reto técnico (Lo difícil)**: Modelar la normativa y fórmulas geométricas del rubro para diseñar un motor de cálculo desde cero, validándolo con una batería de pruebas automatizadas contra despieces históricos reales de la planta antes de pasar a producción.
+### Sistema de producción para planta de armaduras de acero (Oct 2026 – presente — Freelance / evolutivo)
+- **Empresa**: Fullacero y ATC Acero: planta de corte y doblado de fierro para construcción ([Fullacero](https://fullacero.cl/), [ATC Acero](https://atcacero.cl/))
+- **Problema**: Toda la planta dependía de un programa de escritorio antiguo con licencia a punto de vencer para calcular el despiece de planos, mandar a corte y despachar.
+- **Rol**: Desarrollo completo, con foco en el motor geométrico de cálculo, la API en NestJS, la generación de etiquetas para planta y la interfaz web.
+- **Resultado**: En producción desde octubre de 2026: 7 operadores y jefes de planta lo usan todos los días para llevar las obras desde el plano hasta el camión de despacho.
+- **Lo difícil**: Traducir normas chilenas de hormigón armado y geometría de doblado a código: armé una batería de tests contra despieces históricos reales de la planta hasta que cada peso y largo cuadró al milímetro antes de apagar el software viejo.
 - **Arquitectura y tecnologías**: React UI, NestJS API, Motor de cálculo, MySQL, Etiquetas PDF, TypeScript, Docker
 
 ## Práctica profesional
 
 ### Plataforma de cobranza y rendición de gastos en terreno (Jul – Sep 2026)
-- **Empresa / Contexto**: Holding Automarco · Grupo empresarial de distribución comercial — [Holding Automarco](https://www.holdingautomarco.com/)
-- **Problema**: Cobros y rendiciones dependían de comprobantes físicos y se digitaban varias veces a mano.
-- **Rol**: Desarrollador full stack (foco en backend e integración contable) en mi práctica profesional.
-- **Impacto**: En uso: digitaliza la rendición de gastos de hasta 15 vendedores en terreno y centraliza la validación contable para 3 analistas de cobranza, con registro auditable.
-- **Reto técnico (Lo difícil)**: Conectar sistemas internos heterogéneos con Google Sheets como capa contable, implementando validación de duplicados y conciliación automática contra la planilla para evitar inconsistencias en las rendiciones de terreno.
-- **Arquitectura y tecnologías**: App terreno JS, PHP API, MySQL, Google Sheets API, Panel analistas, OAuth 2.0
+- **Empresa**: Holding Automarco: grupo empresarial de distribución comercial ([Holding Automarco](https://www.holdingautomarco.com/))
+- **Problema**: Los vendedores rendían gastos y cobros con boletas en papel que después contabilidad tenía que volver a digitar a mano varias veces.
+- **Rol**: Desarrollador en práctica profesional, encargado del backend en PHP/MySQL, la integración con Google Sheets y las vistas de terreno y cobranza.
+- **Resultado**: En uso por 3 analistas de cobranza y hasta 15 vendedores en ruta, dejando trazabilidad completa de cada comprobante y aprobación.
+- **Lo difícil**: Contabilidad trabajaba sobre planillas vivas en Google Sheets que no podíamos eliminar: sincronicé la base MySQL con la API de Sheets agregando detección de boletas duplicadas y conciliación automática.
+- **Arquitectura y tecnologías**: Web terreno (JS), PHP API, Google Sheets API, MySQL, Panel cobranza, OAuth 2.0
 
-## Open source
+## Proyectos públicos
 
-- **[Comuna Lícita](https://github.com/maxisantibanez/comuna-licita)** (2026) — **Premio**: [3.er lugar nacional · Supabase Builder Day Santiago 2026](https://supabase.com/builderday/city/santiago) — Demo: https://comuna-licita.vercel.app/: Explorador en tiempo real de Compras Ágiles municipales en la Región Metropolitana: ingesta en Python desde la API de Mercado Público con cola de consultas rate-limited, PostgreSQL con RLS y Realtime en Supabase, comparación entre comunas e inspección de adjudicaciones. Stack: Supabase, PostgreSQL (RLS + Realtime), Python, JavaScript, Mercado Público API.
-- **[Rueda](https://github.com/maxisantibanez/Rueda)** (2026) — Demo: https://rueda-inky.vercel.app/: Screener de análisis fundamental para 30 acciones de la Bolsa de Santiago: pipeline ETL en Python automatizado con GitHub Actions para cierres históricos, estados financieros trimestrales y dividendos sobre Turso (SQLite), con desglose auditable del score y seguimiento de tesis en Next.js. Stack: Next.js, TypeScript, Python (ETL), Turso (SQLite), GitHub Actions.
-- **[lofi media](https://github.com/maxisantibanez/lofi-media)** (2026) — Demo: https://lofi-media.vercel.app/: Groovebox y laboratorio armónico Lo-Fi / Jazz en el navegador: progresiones de 16 pads con voice leading automático, secuenciador de batería con carga de samples propios, grabación melódica bloqueada a escala, visualizador 3D reactivo al audio y exportación MIDI multipista directo al DAW. Stack: TypeScript, React, Tone.js (Web Audio), Three.js, Tonal, MIDI.
+- **[Comuna Lícita](https://github.com/maxisantibanez/comuna-licita)** (2026) — **Premio**: [3.er lugar nacional, Supabase Builder Day Santiago 2026](https://supabase.com/builderday/city/santiago) — Demo: https://comuna-licita.vercel.app/: Muestra cada Compra Ágil de las municipalidades de Santiago como una boleta clara para comparar comunas y revisar adjudicaciones. Un script en Python descarga datos de Mercado Público por ventanas horarias y atiende una cola con límite de tasa para no saturar la API oficial. Stack: Supabase, PostgreSQL (RLS + Realtime), Python, JavaScript, Mercado Público API.
+- **[Rueda](https://github.com/maxisantibanez/Rueda)** (2026) — Demo: https://rueda-inky.vercel.app/: Screener de análisis fundamental para 30 acciones de la Bolsa de Santiago. Un proceso ETL en Python corre en GitHub Actions para actualizar 5 años de cierres, balances trimestrales y dividendos en Turso, y la web en Next.js muestra cada cálculo del score sin cajas negras. Stack: Next.js, TypeScript, Python (ETL), Turso (SQLite), GitHub Actions.
+- **[lofi media](https://github.com/maxisantibanez/lofi-media)** (2026) — Demo: https://lofi-media.vercel.app/: Groovebox Lo-Fi y laboratorio de armonía en el navegador para armar ideas musicales en menos de un minuto: 16 pads con conexión suave de acordes, batería con tus propios samples, grabación bloqueada a escala, visualizador 3D y exportación MIDI multipista directo a FL Studio o Ableton. Stack: TypeScript, React, Tone.js (Web Audio), Three.js, Tonal, MIDI.
 
 ## Otros trabajos
 
-- **2024–26** · Ejecutivo de admisión y difusión — CS BPO / CGS, para UDLA
-- **2025** · Validador de eventos masivos — Ticketmaster
-- **2026** · Bodeguero / picking — Mercado Libre
+- **2024–26** — Ejecutivo de admisión y difusión (CS BPO / CGS, para UDLA)
+- **2025** — Validador de eventos masivos (Ticketmaster)
+- **2026** — Bodeguero / picking (Mercado Libre)

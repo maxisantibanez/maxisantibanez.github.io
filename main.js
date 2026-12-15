@@ -22,11 +22,10 @@
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      /* almacenamiento bloqueado: el idioma no se recuerda, nada más */
+      /* almacenamiento bloqueado */
     }
   }
 
-  // Campo traducible: { es, en } o texto plano
   function tr(value) {
     if (value && typeof value === "object") return value[state.lang] ?? value.es ?? "";
     return value ?? "";
@@ -35,7 +34,6 @@
   function t(key) {
     const dict = state.i18n[state.lang];
     if (key in dict) return dict[key];
-    console.warn(`Falta la clave i18n "${key}" en "${state.lang}"`);
     return state.i18n.es[key] ?? key;
   }
 
@@ -58,6 +56,26 @@
     return node;
   }
 
+  function extIcon() {
+    const root = svg("svg", {
+      class: "ext-icon",
+      viewBox: "0 0 12 12",
+      width: "11",
+      height: "11",
+      "aria-hidden": "true",
+      focusable: "false",
+    });
+    root.append(svg("path", {
+      d: "M3.5 2.5h6v6M9.2 2.8L2.5 9.5",
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-width": "1.35",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }));
+    return root;
+  }
+
   const isPlaceholder = (url) => !url || /^\[.*\]$/.test(url.trim());
 
   /* ---------- Textos ---------- */
@@ -71,7 +89,6 @@
       node.textContent = t(node.dataset.i18n);
     });
 
-    // data-i18n-attr="aria-label:clave;title:otra"
     document.querySelectorAll("[data-i18n-attr]").forEach((node) => {
       node.dataset.i18nAttr.split(";").forEach((pair) => {
         const [attr, key] = pair.split(":").map((s) => s.trim());
@@ -79,28 +96,45 @@
       });
     });
 
-    document.querySelectorAll(".lang-opt").forEach((el) => {
-      el.classList.toggle("is-active", el.dataset.lang === state.lang);
+    document.querySelectorAll(".lang-opt").forEach((opt) => {
+      opt.classList.toggle("is-active", opt.dataset.lang === state.lang);
     });
   }
 
-  /* ---------- Mini-diagrama de arquitectura ---------- */
+  /* ---------- Esquema interactivo de arquitectura ---------- */
 
-  // Color único para nodos — se diferencia capa con opacidad del trazo de arista
-  const NODE_COLOR = "#111111";   // texto principal, máximo contraste
-  const EDGE_COLOR = "#94948E";   // trazo nítido también en móvil
+  const ARCH_W = 600;
+  const ARCH_H = 158;
+  const BOX_H = 30;
+  const COL_X_3 = [108, 300, 492];
+  const COL_X_4 = [80, 232, 382, 524];
+  const ROW_Y = [30, 80, 130];
 
-  // Grilla adaptable (3 o 4 columnas × 3 filas) con margen generoso para etiquetas de 12.5px
-  const ARCH_W = 520;
-  const ARCH_H = 144;
-  const COL_X_3 = [95, 260, 425];          // centrado cuando hay 3 columnas (x: 0..2)
-  const COL_X_4 = [74, 204, 334, 450];     // 4 columnas (x: 0..3)
-  const ROW_Y = [36, 72, 108];             // y centros por fila
+  function boxWidth(label) {
+    return Math.min(156, Math.max(88, Math.round(label.length * 6.9 + 22)));
+  }
 
-  function archDiagram(arch) {
-    const nodeMap = new Map(arch.nodes.map((n) => [n.id, n]));
+  function archDiagram(arch, caseId) {
     const maxCol = Math.max(...arch.nodes.map((n) => n.x));
     const COL_X = maxCol <= 2 ? COL_X_3 : COL_X_4;
+    const markerId = `arr-${caseId}`;
+    const markerLitId = `arr-lit-${caseId}`;
+
+    const geom = new Map();
+    const outSet = new Set(arch.edges.map((e) => e.from));
+    const inSet = new Set(arch.edges.map((e) => e.to));
+
+    arch.nodes.forEach((n) => {
+      const label = tr(n.label);
+      const w = boxWidth(label);
+      geom.set(n.id, {
+        ...n,
+        label,
+        w,
+        cx: COL_X[n.x],
+        cy: ROW_Y[n.y],
+      });
+    });
 
     const root = svg("svg", {
       class: "arch-svg",
@@ -109,78 +143,164 @@
       "aria-label": t("case.diagram"),
     });
 
-    // Aristas (primero, debajo de los nodos)
+    // Marcadores de flecha (reposo y flujo activo)
+    const defs = svg("defs");
+    const mk = (id, color) => {
+      const m = svg("marker", {
+        id,
+        viewBox: "0 0 8 8",
+        refX: "7",
+        refY: "4",
+        markerWidth: "5.5",
+        markerHeight: "5.5",
+        orient: "auto-start-reverse",
+      });
+      m.append(svg("path", { d: "M1,1.5 L7,4 L1,6.5", fill: "none", stroke: color, "stroke-width": "1.4", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+      return m;
+    };
+    defs.append(mk(markerId, "#8A877E"));
+    defs.append(mk(markerLitId, "#C2341A"));
+    root.append(defs);
+
+    // Aristas conectando puerto derecho -> puerto izquierdo
     arch.edges.forEach(({ from, to }) => {
-      const a = nodeMap.get(from);
-      const b = nodeMap.get(to);
+      const a = geom.get(from);
+      const b = geom.get(to);
       if (!a || !b) return;
-      const x1 = COL_X[a.x], y1 = ROW_Y[a.y];
-      const x2 = COL_X[b.x], y2 = ROW_Y[b.y];
-      const mx = (x1 + x2) / 2;
+      const x1 = a.cx + a.w / 2;
+      const y1 = a.cy;
+      const x2 = b.cx - b.w / 2 - 2;
+      const y2 = b.cy;
+      const mx = Math.round((x1 + x2) / 2);
       root.append(svg("path", {
         class: "arch-edge",
+        "data-from": from,
+        "data-to": to,
+        "data-marker": `url(#${markerId})`,
+        "data-marker-lit": `url(#${markerLitId})`,
+        "marker-end": `url(#${markerId})`,
         d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,
-        fill: "none",
-        stroke: EDGE_COLOR,
-        "stroke-width": "1.5",
       }));
     });
 
-    // Nodos
-    arch.nodes.forEach((n) => {
-      const cx = COL_X[n.x];
-      const cy = ROW_Y[n.y];
-      const label = tr(n.label);
+    // Cajas de módulos con puertos laterales
+    geom.forEach((n) => {
+      const g = svg("g", {
+        class: "arch-node",
+        "data-node": n.id,
+        "data-layer": n.layer || "api",
+        tabindex: "0",
+      });
 
-      const g = svg("g", { class: "arch-node" });
-
-      // Círculo del nodo con halo blanco para separar limpiamente las aristas
-      g.append(svg("circle", {
-        cx,
-        cy,
-        r: 5.5,
-        fill: NODE_COLOR,
-        stroke: "#FFFFFF",
-        "stroke-width": "2",
-        class: "arch-dot",
+      g.append(svg("rect", {
+        class: "arch-box",
+        x: n.cx - n.w / 2,
+        y: n.cy - BOX_H / 2,
+        width: n.w,
+        height: BOX_H,
+        rx: "3",
       }));
 
-      // Posición de la etiqueta según fila:
-      // labelPos explícito tiene prioridad; si no: fila 0 → encima; fila 1/2 → debajo
-      const isTop = n.labelPos ? n.labelPos === "top" : n.y === 0;
-      const textY = isTop ? cy - 11 : cy + 17;
+      if (inSet.has(n.id)) {
+        g.append(svg("circle", {
+          class: "arch-port",
+          cx: n.cx - n.w / 2,
+          cy: n.cy,
+          r: "2.3",
+        }));
+      }
+      if (outSet.has(n.id)) {
+        g.append(svg("circle", {
+          class: "arch-port",
+          cx: n.cx + n.w / 2,
+          cy: n.cy,
+          r: "2.3",
+        }));
+      }
 
       const textEl = svg("text", {
-        x: cx,
-        y: textY,
+        x: n.cx,
+        y: n.cy + 4,
         "text-anchor": "middle",
         class: "arch-label",
-        fill: NODE_COLOR,
       });
-      textEl.textContent = label;
+      textEl.textContent = n.label;
       g.append(textEl);
 
       root.append(g);
     });
 
-    return el("figure", { class: "arch-figure" }, root);
+    const caption = el("figcaption", { class: "arch-caption" }, [
+      el("span", {}, [
+        el("span", { class: "arch-hint-dot", "aria-hidden": "true" }),
+        el("span", { class: "arch-caption-hint", text: t("case.diagramHint") }),
+      ]),
+    ]);
+
+    return el("figure", { class: "arch-figure" }, [caption, root]);
   }
 
-  // Fallback: diagrama lineal legacy (para proyectos sin arch)
-  function flowArrow() {
-    const root = svg("svg", { class: "flow-arrow", viewBox: "0 0 20 10", width: 20, height: 10, "aria-hidden": "true", focusable: "false" });
-    root.append(svg("line", { x1: 0, y1: 5, x2: 14, y2: 5 }));
-    root.append(svg("path", { d: "M20 5 l-6 -4 v8 z" }));
-    return root;
-  }
+  function setupArchInteractivity() {
+    const activate = (nodeEl) => {
+      const svgEl = nodeEl.closest(".arch-svg");
+      if (!svgEl) return;
+      const targetId = nodeEl.dataset.node;
+      const linked = new Set([targetId]);
 
-  function diagram(steps) {
-    return el("ol", { class: "flow", "aria-label": t("case.diagram") }, steps.map((step, i) =>
-      el("li", { class: "flow-step" }, [
-        el("span", { class: "flow-box", text: tr(step) }),
-        i < steps.length - 1 ? flowArrow() : null,
-      ])
-    ));
+      svgEl.classList.add("has-focus");
+      svgEl.querySelectorAll(".arch-edge").forEach((edge) => {
+        const hit = edge.dataset.from === targetId || edge.dataset.to === targetId;
+        edge.classList.toggle("is-lit", hit);
+        edge.setAttribute("marker-end", hit ? edge.dataset.markerLit : edge.dataset.marker);
+        if (hit) {
+          linked.add(edge.dataset.from);
+          linked.add(edge.dataset.to);
+        }
+      });
+
+      svgEl.querySelectorAll(".arch-node").forEach((n) => {
+        const id = n.dataset.node;
+        n.classList.toggle("is-active", id === targetId);
+        n.classList.toggle("is-linked", id !== targetId && linked.has(id));
+      });
+    };
+
+    const clear = (svgEl) => {
+      if (!svgEl) return;
+      svgEl.classList.remove("has-focus");
+      svgEl.querySelectorAll(".arch-edge").forEach((edge) => {
+        edge.classList.remove("is-lit");
+        if (edge.dataset.marker) edge.setAttribute("marker-end", edge.dataset.marker);
+      });
+      svgEl.querySelectorAll(".arch-node").forEach((n) => {
+        n.classList.remove("is-active", "is-linked");
+      });
+    };
+
+    document.addEventListener("pointerover", (e) => {
+      const node = e.target.closest?.(".arch-node");
+      if (node) activate(node);
+    });
+
+    document.addEventListener("pointerout", (e) => {
+      const node = e.target.closest?.(".arch-node");
+      if (!node) return;
+      const svgEl = node.closest(".arch-svg");
+      const nextNode = e.relatedTarget?.closest?.(".arch-node");
+      if (!nextNode || nextNode.closest(".arch-svg") !== svgEl) {
+        clear(svgEl);
+      }
+    });
+
+    document.addEventListener("focusin", (e) => {
+      const node = e.target.closest?.(".arch-node");
+      if (node) activate(node);
+    });
+
+    document.addEventListener("focusout", (e) => {
+      const node = e.target.closest?.(".arch-node");
+      if (node) clear(node.closest(".arch-svg"));
+    });
   }
 
   /* ---------- Proyectos ---------- */
@@ -199,19 +319,21 @@
         target: "_blank",
         rel: "noopener noreferrer",
         title: c.name,
-        "aria-label": `${c.name} — ${t("case.visitCompany")}`,
+        "aria-label": `${c.name}: ${t("case.visitCompany")}`,
       }, [
         img,
-        el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+        extIcon(),
       ]);
     }));
   }
 
-  function stackList(items) {
-    return el("ul", { class: "stack", "aria-label": t("case.stack") }, items.map((s) => el("li", { text: s })));
+  function stackLine(items, showPrefix = true) {
+    return el("p", { class: "stack-line" }, [
+      showPrefix ? el("span", { class: "stack-label", text: `${t("case.stack")}: ` }) : null,
+      el("span", { class: "stack-items", text: items.join(" / ") }),
+    ]);
   }
 
-  // Casos de empresa: Trabajo con empresas y Práctica profesional
   function renderCases(listId, projects) {
     const list = document.getElementById(listId);
     list.replaceChildren(...projects.map((p) => {
@@ -236,9 +358,8 @@
             field("case.impact", p.impact),
             p.challenge ? field("case.challenge", p.challenge) : null,
           ]),
-          p.diagram?.length ? diagram(p.diagram) : null,
-          p.arch ? archDiagram(p.arch) : null,
-          p.stack?.length ? stackList(p.stack) : null,
+          p.arch ? archDiagram(p.arch, p.id) : null,
+          p.stack?.length ? stackLine(p.stack, true) : null,
         ]),
       ]));
     }));
@@ -259,10 +380,10 @@
           href: primaryUrl,
           target: "_blank",
           rel: "noopener noreferrer",
-          "aria-label": `${p.title} — ${primaryLabel}`,
+          "aria-label": `${p.title}: ${primaryLabel}`,
         }, [
           el("span", { text: p.title }),
-          el("span", { class: "arrow", "aria-hidden": "true", text: "↗" }),
+          extIcon(),
         ]);
 
       const awardNode = p.award
@@ -275,7 +396,7 @@
           }, [
             el("span", { class: "award-dot", "aria-hidden": "true" }),
             el("span", { text: tr(p.award.label) }),
-            el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+            extIcon(),
           ])
           : el("span", { class: "oss-award" }, [
             el("span", { class: "award-dot", "aria-hidden": "true" }),
@@ -292,7 +413,7 @@
             rel: "noopener noreferrer",
           }, [
             el("span", { text: t("oss.demo") }),
-            el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+            extIcon(),
           ]),
           !isPlaceholder(p.repo)
             ? el("a", {
@@ -302,7 +423,7 @@
               rel: "noopener noreferrer",
             }, [
               el("span", { text: t("oss.repo") }),
-              el("span", { class: "client-ext", "aria-hidden": "true", text: "↗" }),
+              extIcon(),
             ])
             : null,
         ])
@@ -315,13 +436,12 @@
           awardNode,
           el("p", { class: "oss-desc", text: tr(p.description) }),
           linksRow,
-          p.stack?.length ? stackList(p.stack) : null,
+          p.stack?.length ? stackLine(p.stack, false) : null,
         ]),
       ]));
     }));
   }
 
-  // Otros trabajos: una línea por ítem (año · cargo · lugar)
   function renderJobs(jobs) {
     const list = document.getElementById("jobs-list");
     list.replaceChildren(...jobs.map((job) =>
@@ -335,7 +455,6 @@
 
   const visible = (items) => (items ?? []).filter((item) => !item.hidden);
 
-  // Oculta secciones sin ítems visibles (y su link) y renumera las que quedan
   function updateSections() {
     document.querySelectorAll("main .section").forEach((section) => {
       const list = section.querySelector(".list");
@@ -348,8 +467,6 @@
     const shown = [...document.querySelectorAll("main .section:not([hidden])")];
     shown.forEach((section, i) => {
       section.classList.toggle("is-first", i === 0);
-      const num = section.querySelector(".section-num");
-      if (num) num.textContent = `(${String(i + 1).padStart(2, "0")})`;
     });
   }
 
@@ -372,10 +489,8 @@
     });
   }
 
-  /* ---------- Visor del CV ---------- */
+  /* ---------- Visor del CV & Copiar correo ---------- */
 
-  // Abre el PDF en un diálogo dentro de la página. Si el navegador no muestra PDFs
-  // embebidos (la mayoría de los móviles), el link sigue su curso y abre una pestaña.
   function setupCvViewer() {
     const triggers = document.querySelectorAll("#cv-open, .cv-trigger");
     const dialog = document.getElementById("cv-dialog");
@@ -390,7 +505,6 @@
       });
     });
     document.getElementById("cv-close").addEventListener("click", () => dialog.close());
-    // clic en el fondo oscuro cierra
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
@@ -433,17 +547,13 @@
     };
     const firstId = [...links.keys()][0];
     const lastId = [...links.keys()].at(-1);
-
-    // Mapa de ratios actuales por sección; se activa la que más área visible tenga
     const ratios = new Map([...links.keys()].map((id) => [id, 0]));
 
     const pick = () => {
-      // Si estamos al fondo, activa el último
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
         setActive(lastId);
         return;
       }
-      // Elige la sección con mayor ratio de intersección
       let bestId = firstId;
       let bestRatio = -1;
       ratios.forEach((r, id) => {
@@ -469,7 +579,6 @@
 
     if (firstId) setActive(firstId);
 
-    // Al llegar al fondo, activa el último aunque el observer no lo reporte
     window.addEventListener("scroll", () => {
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
         setActive(lastId);
@@ -477,7 +586,7 @@
     }, { passive: true });
   }
 
-  /* ---------- Detalle 3: hora de Santiago ---------- */
+  /* ---------- Hora de Santiago ---------- */
 
   function setupClock() {
     const clock = document.getElementById("clock");
@@ -489,7 +598,6 @@
     });
     const tick = () => { clock.textContent = format.format(new Date()); };
     tick();
-    // sincroniza con el cambio de minuto
     setTimeout(() => { tick(); setInterval(tick, 60_000); }, 60_000 - (Date.now() % 60_000));
   }
 
@@ -508,14 +616,13 @@
   async function init() {
     setupYear();
     setupClock();
+    setupArchInteractivity();
     try {
       [state.i18n, state.projects] = await Promise.all([
         loadJSON("data/i18n.json"),
         loadJSON("data/projects.json"),
       ]);
     } catch (error) {
-      // El HTML ya viene pre-renderizado en español para SEO y lectura sin servidor:
-      // si fetch falla (p. ej. abriendo file://), mantenemos el contenido estático intacto.
       console.warn("Usando contenido estático pre-renderizado:", error);
       setupCvViewer();
       setupCopyEmail();
@@ -527,7 +634,7 @@
     setupToggle();
     setupCvViewer();
     setupCopyEmail();
-    setupActiveNav(); // después de render: ya se sabe qué secciones están visibles
+    setupActiveNav();
   }
 
   init();

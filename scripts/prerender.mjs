@@ -16,6 +16,8 @@ const es = i18n.es;
 const tr = (val, lang = "es") => (val && typeof val === "object" ? val[lang] ?? val.es ?? "" : val ?? "");
 const visible = (items) => (items ?? []).filter((item) => !item.hidden);
 
+const EXT_ICON = `<svg class="ext-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 2.5h6v6M9.2 2.8L2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+
 function esc(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -24,39 +26,59 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderArchSvg(arch) {
-  const NODE_COLOR = "#111111";
-  const EDGE_COLOR = "#94948E";
-  const ARCH_W = 520;
-  const ARCH_H = 144;
-  const COL_X_3 = [95, 260, 425];
-  const COL_X_4 = [74, 204, 334, 450];
-  const ROW_Y = [36, 72, 108];
+function boxWidth(label) {
+  return Math.min(156, Math.max(88, Math.round(label.length * 6.9 + 22)));
+}
 
-  const nodeMap = new Map(arch.nodes.map((n) => [n.id, n]));
+function renderArchSvg(arch, caseId) {
+  const ARCH_W = 600;
+  const ARCH_H = 158;
+  const BOX_H = 30;
+  const COL_X_3 = [108, 300, 492];
+  const COL_X_4 = [80, 232, 382, 524];
+  const ROW_Y = [30, 80, 130];
+
   const maxCol = Math.max(...arch.nodes.map((n) => n.x));
   const COL_X = maxCol <= 2 ? COL_X_3 : COL_X_4;
+  const markerId = `arr-${caseId}`;
+  const markerLitId = `arr-lit-${caseId}`;
+
+  const geom = new Map();
+  const outSet = new Set(arch.edges.map((e) => e.from));
+  const inSet = new Set(arch.edges.map((e) => e.to));
+
+  arch.nodes.forEach((n) => {
+    const label = tr(n.label);
+    geom.set(n.id, {
+      ...n,
+      label,
+      w: boxWidth(label),
+      cx: COL_X[n.x],
+      cy: ROW_Y[n.y],
+    });
+  });
+
+  const defsHtml = `<defs><marker id="${markerId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L7,4 L1,6.5" fill="none" stroke="#8A877E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></marker><marker id="${markerLitId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L7,4 L1,6.5" fill="none" stroke="#C2341A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs>`;
 
   const edgesHtml = arch.edges.map(({ from, to }) => {
-    const a = nodeMap.get(from);
-    const b = nodeMap.get(to);
+    const a = geom.get(from);
+    const b = geom.get(to);
     if (!a || !b) return "";
-    const x1 = COL_X[a.x], y1 = ROW_Y[a.y];
-    const x2 = COL_X[b.x], y2 = ROW_Y[b.y];
-    const mx = (x1 + x2) / 2;
-    return `<path class="arch-edge" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${EDGE_COLOR}" stroke-width="1.5"></path>`;
+    const x1 = a.cx + a.w / 2;
+    const y1 = a.cy;
+    const x2 = b.cx - b.w / 2 - 2;
+    const y2 = b.cy;
+    const mx = Math.round((x1 + x2) / 2);
+    return `<path class="arch-edge" data-from="${esc(from)}" data-to="${esc(to)}" data-marker="url(#${markerId})" data-marker-lit="url(#${markerLitId})" marker-end="url(#${markerId})" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"></path>`;
   }).join("");
 
-  const nodesHtml = arch.nodes.map((n) => {
-    const cx = COL_X[n.x];
-    const cy = ROW_Y[n.y];
-    const label = esc(tr(n.label));
-    const isTop = n.labelPos ? n.labelPos === "top" : n.y === 0;
-    const textY = isTop ? cy - 11 : cy + 17;
-    return `<g class="arch-node"><circle cx="${cx}" cy="${cy}" r="5.5" fill="${NODE_COLOR}" stroke="#FFFFFF" stroke-width="2" class="arch-dot"></circle><text x="${cx}" y="${textY}" text-anchor="middle" class="arch-label" fill="${NODE_COLOR}">${label}</text></g>`;
+  const nodesHtml = [...geom.values()].map((n) => {
+    const inPort = inSet.has(n.id) ? `<circle class="arch-port" cx="${n.cx - n.w / 2}" cy="${n.cy}" r="2.3"></circle>` : "";
+    const outPort = outSet.has(n.id) ? `<circle class="arch-port" cx="${n.cx + n.w / 2}" cy="${n.cy}" r="2.3"></circle>` : "";
+    return `<g class="arch-node" data-node="${esc(n.id)}" data-layer="${esc(n.layer || "api")}" tabindex="0"><rect class="arch-box" x="${n.cx - n.w / 2}" y="${n.cy - BOX_H / 2}" width="${n.w}" height="${BOX_H}" rx="3"></rect>${inPort}${outPort}<text x="${n.cx}" y="${n.cy + 4}" text-anchor="middle" class="arch-label">${esc(n.label)}</text></g>`;
   }).join("");
 
-  return `<figure class="arch-figure"><svg class="arch-svg" viewBox="0 0 ${ARCH_W} ${ARCH_H}" role="img" aria-label="${esc(es["case.diagram"])}">${edgesHtml}${nodesHtml}</svg></figure>`;
+  return `<figure class="arch-figure"><figcaption class="arch-caption"><span><span class="arch-hint-dot" aria-hidden="true"></span><span class="arch-caption-hint">${esc(es["case.diagramHint"])}</span></span></figcaption><svg class="arch-svg" viewBox="0 0 ${ARCH_W} ${ARCH_H}" role="img" aria-label="${esc(es["case.diagram"])}">${defsHtml}${edgesHtml}${nodesHtml}</svg></figure>`;
 }
 
 function renderCompanyLogos(companies) {
@@ -64,14 +86,15 @@ function renderCompanyLogos(companies) {
   const items = companies.map((c) => {
     const img = `<img src="${esc(c.logo)}" alt="${esc(c.name)}" decoding="async">`;
     if (!c.url) return `<span class="client-logo">${img}</span>`;
-    return `<a class="client-logo" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" title="${esc(c.name)}" aria-label="${esc(`${c.name} — ${es["case.visitCompany"]}`)}">${img}<span class="client-ext" aria-hidden="true">↗</span></a>`;
+    return `<a class="client-logo" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" title="${esc(c.name)}" aria-label="${esc(`${c.name}: ${es["case.visitCompany"]}`)}">${img}${EXT_ICON}</a>`;
   }).join("");
   return `<div class="case-clients" aria-label="${esc(es["case.companies"])}">${items}</div>`;
 }
 
-function renderStack(items) {
+function renderStackLine(items, showPrefix = true) {
   if (!items?.length) return "";
-  return `<ul class="stack" aria-label="${esc(es["case.stack"])}">${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  const prefix = showPrefix ? `<span class="stack-label">${esc(es["case.stack"])}: </span>` : "";
+  return `<p class="stack-line">${prefix}<span class="stack-items">${esc(items.join(" / "))}</span></p>`;
 }
 
 function renderCasesHtml(list) {
@@ -86,7 +109,7 @@ function renderCasesHtml(list) {
 
     const metaHtml = `<div class="item-meta"><p class="item-year">${esc(tr(p.year))}</p>${p.modality ? `<p class="item-modality">${esc(tr(p.modality))}</p>` : ""}</div>`;
 
-    return `<li><article class="case" aria-labelledby="${esc(titleId)}">${metaHtml}<div class="item-body"><h3 class="item-title" id="${esc(titleId)}">${esc(tr(p.title))}</h3><p class="item-context">${esc(tr(p.context))}</p>${renderCompanyLogos(p.companies)}<dl class="case-fields">${fields}</dl>${p.arch ? renderArchSvg(p.arch) : ""}${renderStack(p.stack)}</div></article></li>`;
+    return `<li><article class="case" aria-labelledby="${esc(titleId)}">${metaHtml}<div class="item-body"><h3 class="item-title" id="${esc(titleId)}">${esc(tr(p.title))}</h3><p class="item-context">${esc(tr(p.context))}</p>${renderCompanyLogos(p.companies)}<dl class="case-fields">${fields}</dl>${p.arch ? renderArchSvg(p.arch, p.id) : ""}${renderStackLine(p.stack, true)}</div></article></li>`;
   }).join("\n            ");
 }
 
@@ -98,19 +121,19 @@ function renderOssHtml(list) {
     const isPrimaryPlaceholder = !primaryUrl || /^\[.*\]$/.test(primaryUrl.trim());
     const titleHtml = isPrimaryPlaceholder
       ? `<span>${esc(p.title)} <span class="pending">(${esc(es["oss.pending"])})</span></span>`
-      : `<a class="oss-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${p.title} — ${primaryLabel}`)}"><span>${esc(p.title)}</span><span class="arrow" aria-hidden="true">↗</span></a>`;
+      : `<a class="oss-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${p.title}: ${primaryLabel}`)}"><span>${esc(p.title)}</span>${EXT_ICON}</a>`;
 
     const awardHtml = p.award
       ? (p.award.url
-        ? `<a class="oss-award" href="${esc(p.award.url)}" target="_blank" rel="noopener noreferrer"><span class="award-dot" aria-hidden="true"></span><span>${esc(tr(p.award.label))}</span><span class="client-ext" aria-hidden="true">↗</span></a>`
+        ? `<a class="oss-award" href="${esc(p.award.url)}" target="_blank" rel="noopener noreferrer"><span class="award-dot" aria-hidden="true"></span><span>${esc(tr(p.award.label))}</span>${EXT_ICON}</a>`
         : `<span class="oss-award"><span class="award-dot" aria-hidden="true"></span><span>${esc(tr(p.award.label))}</span></span>`)
       : "";
 
     const actionsHtml = p.demo
-      ? `<div class="oss-actions"><a class="oss-action" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.demo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>${!isRepoPlaceholder ? `<a class="oss-action" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.repo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>` : ""}</div>`
+      ? `<div class="oss-actions"><a class="oss-action" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.demo"])}</span>${EXT_ICON}</a>${!isRepoPlaceholder ? `<a class="oss-action" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.repo"])}</span>${EXT_ICON}</a>` : ""}</div>`
       : "";
 
-    return `<li><article class="oss-item"><p class="item-year">${esc(tr(p.year))}</p><div class="item-body"><h3 class="item-title">${titleHtml}</h3>${awardHtml}<p class="oss-desc">${esc(tr(p.description))}</p>${actionsHtml}${renderStack(p.stack)}</div></article></li>`;
+    return `<li><article class="oss-item"><p class="item-year">${esc(tr(p.year))}</p><div class="item-body"><h3 class="item-title">${titleHtml}</h3>${awardHtml}<p class="oss-desc">${esc(tr(p.description))}</p>${actionsHtml}${renderStackLine(p.stack, false)}</div></article></li>`;
   }).join("\n            ");
 }
 
@@ -135,7 +158,7 @@ function buildJsonLd() {
         alternateName: tr(p.title, "en"),
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
-        description: `${tr(p.context, "es")}. Problema: ${tr(p.problem, "es")} Rol: ${tr(p.role, "es")} Impacto: ${tr(p.impact, "es")} Reto técnico: ${tr(p.challenge, "es")}`,
+        description: `${tr(p.context, "es")}. Problema: ${tr(p.problem, "es")} Rol: ${tr(p.role, "es")} Resultado: ${tr(p.impact, "es")} Reto técnico: ${tr(p.challenge, "es")}`,
         author: { "@id": `${SITE_URL}/#person` },
         ...(p.companies?.length
           ? {
@@ -171,7 +194,7 @@ function buildJsonLd() {
         name: "Maximiliano Santibáñez Hernández",
         givenName: "Maximiliano",
         familyName: "Santibáñez Hernández",
-        jobTitle: "Desarrollador Backend · Integraciones, ERPs y Automatización",
+        jobTitle: "Desarrollador Backend e Integraciones",
         description: es["about.body"],
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/og.png`,
@@ -200,7 +223,8 @@ function buildJsonLd() {
           "TypeScript",
           "PHP",
           "Python",
-          "FastAPI",
+          "Supabase",
+          "PostgreSQL",
           "MySQL",
           "Docker",
           "AWS",
@@ -255,18 +279,18 @@ function buildIndexHtml() {
   <meta property="og:title" content="${esc(es["meta.title"])}">
   <meta property="og:description" content="${esc(es["meta.description"])}">
   <meta property="og:image" content="${SITE_URL}/og.png">
-  <meta property="og:image:alt" content="Maximiliano Santibáñez — Desarrollador backend · Integraciones, ERPs y automatización">
+  <meta property="og:image:alt" content="Maximiliano Santibáñez, Desarrollador backend e integraciones">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(es["meta.title"])}">
   <meta name="twitter:description" content="${esc(es["meta.description"])}">
   <meta name="twitter:image" content="${SITE_URL}/og.png">
-  <meta name="theme-color" content="#FAFAF8">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Ccircle cx='22' cy='22' r='4' fill='%232F5BFF'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F5F4EF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23151513'/%3E%3Crect x='19' y='19' width='7' height='7' rx='1.5' fill='%23C2341A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
 ${buildJsonLd()}
@@ -277,7 +301,6 @@ ${buildJsonLd()}
   <a class="skip-link" href="#main" data-i18n="skip">${esc(es.skip)}</a>
 
   <div class="layout">
-    <!-- Columna izquierda: nombre, rol, navegación, CV y enlaces -->
     <header class="intro">
       <div class="intro-top">
         <h1 class="name">Maximiliano Santibáñez</h1>
@@ -287,12 +310,12 @@ ${buildJsonLd()}
 
         <nav class="nav" aria-label="${esc(es["nav.label"])}" data-i18n-attr="aria-label:nav.label">
           <ul>
-            <li><a href="#about"><span class="nav-line" aria-hidden="true"></span><span data-i18n="nav.about">${esc(es["nav.about"])}</span></a></li>
-            <li><a href="#work"><span class="nav-line" aria-hidden="true"></span><span data-i18n="nav.work">${esc(es["nav.work"])}</span></a></li>
-            <li><a href="#internship"><span class="nav-line" aria-hidden="true"></span><span data-i18n="nav.internship">${esc(es["nav.internship"])}</span></a></li>
-            <li><a href="#oss"><span class="nav-line" aria-hidden="true"></span><span data-i18n="nav.oss">${esc(es["nav.oss"])}</span></a></li>
-            <li><a href="#jobs"><span class="nav-line" aria-hidden="true"></span><span data-i18n="nav.jobs">${esc(es["nav.jobs"])}</span></a></li>
-            <li><a href="#contact"><span class="nav-line" aria-hidden="true"></span><span data-i18n="nav.contact">${esc(es["nav.contact"])}</span></a></li>
+            <li><a href="#about"><span data-i18n="nav.about">${esc(es["nav.about"])}</span></a></li>
+            <li><a href="#work"><span data-i18n="nav.work">${esc(es["nav.work"])}</span></a></li>
+            <li><a href="#internship"><span data-i18n="nav.internship">${esc(es["nav.internship"])}</span></a></li>
+            <li><a href="#oss"><span data-i18n="nav.oss">${esc(es["nav.oss"])}</span></a></li>
+            <li><a href="#jobs"><span data-i18n="nav.jobs">${esc(es["nav.jobs"])}</span></a></li>
+            <li><a href="#contact"><span data-i18n="nav.contact">${esc(es["nav.contact"])}</span></a></li>
           </ul>
         </nav>
       </div>
@@ -317,12 +340,12 @@ ${buildJsonLd()}
     <div class="content">
       <main id="main">
         <section class="section is-first" id="about" aria-labelledby="about-title">
-          <h2 class="section-title" id="about-title"><span class="section-num">(01)</span> <span data-i18n="about.title">${esc(es["about.title"])}</span></h2>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">${esc(es["about.title"])}</h2>
           <p class="about-text" data-i18n="about.body">${esc(es["about.body"])}</p>
         </section>
 
         <section class="section" id="work" aria-labelledby="work-title">
-          <h2 class="section-title" id="work-title"><span class="section-num">(02)</span> <span data-i18n="work.title">${esc(es["work.title"])}</span></h2>
+          <h2 class="section-title" id="work-title" data-i18n="work.title">${esc(es["work.title"])}</h2>
           <p class="section-note" data-i18n="work.note">${esc(es["work.note"])}</p>
           <ol class="list work-list" id="work-list">
             ${renderCasesHtml(projects.work)}
@@ -330,47 +353,46 @@ ${buildJsonLd()}
         </section>
 
         <section class="section" id="internship" aria-labelledby="internship-title">
-          <h2 class="section-title" id="internship-title"><span class="section-num">(03)</span> <span data-i18n="internship.title">${esc(es["internship.title"])}</span></h2>
+          <h2 class="section-title" id="internship-title" data-i18n="internship.title">${esc(es["internship.title"])}</h2>
           <ol class="list" id="internship-list">
             ${renderCasesHtml(projects.internship)}
           </ol>
         </section>
 
         <section class="section" id="oss" aria-labelledby="oss-title">
-          <h2 class="section-title" id="oss-title"><span class="section-num">(04)</span> <span data-i18n="oss.title">${esc(es["oss.title"])}</span></h2>
+          <h2 class="section-title" id="oss-title" data-i18n="oss.title">${esc(es["oss.title"])}</h2>
           <ol class="list oss-list" id="oss-list">
             ${renderOssHtml(projects.openSource)}
           </ol>
         </section>
 
         <section class="section" id="jobs" aria-labelledby="jobs-title">
-          <h2 class="section-title" id="jobs-title"><span class="section-num">(05)</span> <span data-i18n="jobs.title">${esc(es["jobs.title"])}</span></h2>
+          <h2 class="section-title" id="jobs-title" data-i18n="jobs.title">${esc(es["jobs.title"])}</h2>
           <ol class="list jobs-list" id="jobs-list">
             ${renderJobsHtml(projects.otherJobs)}
           </ol>
         </section>
 
         <section class="section contact" id="contact" aria-labelledby="contact-title">
-          <h2 class="section-title" id="contact-title"><span class="section-num">(06)</span> <span data-i18n="contact.title">${esc(es["contact.title"])}</span></h2>
+          <h2 class="section-title" id="contact-title" data-i18n="contact.title">${esc(es["contact.title"])}</h2>
           <p class="contact-lead" data-i18n="contact.lead">${esc(es["contact.lead"])}</p>
           <a class="contact-email" href="mailto:maximiliano.santibanez@mail.udp.cl">maximiliano.santibanez@mail.udp.cl</a>
           <div class="contact-actions">
             <button class="contact-copy" type="button" id="copy-email" data-email="maximiliano.santibanez@mail.udp.cl" data-i18n="contact.copy">${esc(es["contact.copy"])}</button>
-            <a class="oss-action cv-trigger" href="./cv.pdf" target="_blank" rel="noopener"><span data-i18n="cta.cv">${esc(es["cta.cv"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>
-            <a class="oss-action" href="https://www.linkedin.com/in/maximiliano-gabriel-santib%C3%A1%C3%B1ez-hern%C3%A1ndez-026277396/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="client-ext" aria-hidden="true">↗</span></a>
-            <a class="oss-action" href="https://github.com/maxisantibanez" target="_blank" rel="noopener"><span>GitHub</span><span class="client-ext" aria-hidden="true">↗</span></a>
+            <a class="oss-action cv-trigger" href="./cv.pdf" target="_blank" rel="noopener"><span data-i18n="cta.cv">${esc(es["cta.cv"])}</span>${EXT_ICON}</a>
+            <a class="oss-action" href="https://www.linkedin.com/in/maximiliano-gabriel-santib%C3%A1%C3%B1ez-hern%C3%A1ndez-026277396/" target="_blank" rel="noopener"><span>LinkedIn</span>${EXT_ICON}</a>
+            <a class="oss-action" href="https://github.com/maxisantibanez" target="_blank" rel="noopener"><span>GitHub</span>${EXT_ICON}</a>
           </div>
         </section>
       </main>
 
       <footer class="footer">
         <p>© <span id="year">${CURRENT_YEAR}</span> Maximiliano Santibáñez Hernández</p>
-        <p>Santiago, CL · <span id="clock">--:--</span></p>
+        <p>Santiago, CL / <span id="clock">--:--</span></p>
       </footer>
     </div>
   </div>
 
-  <!-- Visor del CV: main.js lo abre si el navegador muestra PDFs; si no, el link abre una pestaña -->
   <dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
     <div class="cv-dialog-bar">
       <h2 class="cv-dialog-title" id="cv-dialog-title" data-i18n="cv.title">${esc(es["cv.title"])}</h2>
@@ -390,12 +412,12 @@ function buildLlmsTxt() {
     const nodes = (p.arch?.nodes ?? []).map((n) => tr(n.label, "es"));
     const techs = [...new Set([...nodes, ...(p.stack ?? [])])].join(", ");
     return [
-      `### ${tr(p.title, "es")} (${tr(p.year, "es")}${p.modality ? ` · ${tr(p.modality, "es")}` : ""})`,
-      `- **Empresa / Contexto**: ${tr(p.context, "es")}${companies ? ` — ${companies}` : ""}`,
+      `### ${tr(p.title, "es")} (${tr(p.year, "es")}${p.modality ? ` — ${tr(p.modality, "es")}` : ""})`,
+      `- **Empresa**: ${tr(p.context, "es")}${companies ? ` (${companies})` : ""}`,
       `- **Problema**: ${tr(p.problem, "es")}`,
       `- **Rol**: ${tr(p.role, "es")}`,
-      `- **Impacto**: ${tr(p.impact, "es")}`,
-      ...(p.challenge ? [`- **Reto técnico (Lo difícil)**: ${tr(p.challenge, "es")}`] : []),
+      `- **Resultado**: ${tr(p.impact, "es")}`,
+      ...(p.challenge ? [`- **Lo difícil**: ${tr(p.challenge, "es")}`] : []),
       `- **Arquitectura y tecnologías**: ${techs}`,
     ].join("\n");
   };
@@ -407,7 +429,7 @@ function buildLlmsTxt() {
   };
 
   const formatJob = (j) =>
-    `- **${tr(j.year, "es")}** · ${tr(j.title, "es")} — ${tr(j.place, "es")}`;
+    `- **${tr(j.year, "es")}** — ${tr(j.title, "es")} (${tr(j.place, "es")})`;
 
   return `# Maximiliano Santibáñez Hernández
 
@@ -434,7 +456,7 @@ ${visible(projects.work).map(formatCase).join("\n\n")}
 
 ${visible(projects.internship).map(formatCase).join("\n\n")}
 
-## Open source
+## Proyectos públicos
 
 ${visible(projects.openSource).map(formatOss).join("\n")}
 
