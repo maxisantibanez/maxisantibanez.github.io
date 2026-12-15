@@ -204,6 +204,25 @@
       "hidden": false
     },
     {
+      "id": "rueda",
+      "title": "Rueda",
+      "description": {
+        "es": "Screener de análisis fundamental para 30 acciones de la Bolsa de Santiago: pipeline ETL en Python automatizado con GitHub Actions para cierres históricos, estados financieros trimestrales y dividendos sobre Turso (SQLite), con desglose auditable del score y seguimiento de tesis en Next.js.",
+        "en": "Fundamental analysis screener for 30 Santiago Stock Exchange equities: automated Python ETL pipeline via GitHub Actions ingesting historical prices, quarterly financials, and dividends into Turso (SQLite), with auditable score breakdowns and thesis tracking in Next.js."
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Python (ETL)",
+        "Turso (SQLite)",
+        "GitHub Actions"
+      ],
+      "repo": "https://github.com/maxisantibanez/Rueda",
+      "demo": "https://rueda-inky.vercel.app/",
+      "year": "2026",
+      "hidden": false
+    },
+    {
       "id": "harmonic-lab",
       "title": "Harmonic Lab",
       "description": {

@@ -244,17 +244,19 @@
   function renderOpenSource(projects) {
     const list = document.getElementById("oss-list");
     list.replaceChildren(...projects.map((p) => {
-      const title = isPlaceholder(p.repo)
+      const primaryUrl = p.demo || p.repo;
+      const primaryLabel = p.demo ? t("oss.demo") : t("oss.repo");
+      const title = isPlaceholder(primaryUrl)
         ? el("span", {}, [
           document.createTextNode(`${p.title} `),
           el("span", { class: "pending", text: `(${t("oss.pending")})` }),
         ])
         : el("a", {
           class: "oss-link",
-          href: p.repo,
+          href: primaryUrl,
           target: "_blank",
-          rel: "noopener",
-          "aria-label": `${p.title} — ${t("oss.repo")}`,
+          rel: "noopener noreferrer",
+          "aria-label": `${p.title} — ${primaryLabel}`,
         }, [
           el("span", { text: p.title }),
           el("span", { class: "arrow", "aria-hidden": "true", text: "↗" }),

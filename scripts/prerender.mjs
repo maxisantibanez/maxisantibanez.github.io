@@ -90,10 +90,13 @@ function renderCasesHtml(list) {
 
 function renderOssHtml(list) {
   return visible(list).map((p) => {
-    const isPlaceholder = !p.repo || /^\[.*\]$/.test(p.repo.trim());
-    const titleHtml = isPlaceholder
+    const primaryUrl = p.demo || p.repo;
+    const primaryLabel = p.demo ? es["oss.demo"] : es["oss.repo"];
+    const isRepoPlaceholder = !p.repo || /^\[.*\]$/.test(p.repo.trim());
+    const isPrimaryPlaceholder = !primaryUrl || /^\[.*\]$/.test(primaryUrl.trim());
+    const titleHtml = isPrimaryPlaceholder
       ? `<span>${esc(p.title)} <span class="pending">(${esc(es["oss.pending"])})</span></span>`
-      : `<a class="oss-link" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(`${p.title} — ${es["oss.repo"]}`)}"><span>${esc(p.title)}</span><span class="arrow" aria-hidden="true">↗</span></a>`;
+      : `<a class="oss-link" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${p.title} — ${primaryLabel}`)}"><span>${esc(p.title)}</span><span class="arrow" aria-hidden="true">↗</span></a>`;
 
     const awardHtml = p.award
       ? (p.award.url
@@ -102,7 +105,7 @@ function renderOssHtml(list) {
       : "";
 
     const actionsHtml = p.demo
-      ? `<div class="oss-actions"><a class="oss-action" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.demo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>${!isPlaceholder ? `<a class="oss-action" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.repo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>` : ""}</div>`
+      ? `<div class="oss-actions"><a class="oss-action" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.demo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>${!isRepoPlaceholder ? `<a class="oss-action" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer"><span>${esc(es["oss.repo"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>` : ""}</div>`
       : "";
 
     return `<li><article class="oss-item"><p class="item-year">${esc(tr(p.year))}</p><div class="item-body"><h3 class="item-title">${titleHtml}</h3>${awardHtml}<p class="oss-desc">${esc(tr(p.description))}</p>${actionsHtml}${renderStack(p.stack)}</div></article></li>`;
