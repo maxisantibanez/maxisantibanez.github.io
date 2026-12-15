@@ -26,12 +26,12 @@ function esc(str) {
 
 function renderArchSvg(arch) {
   const NODE_COLOR = "#111111";
-  const EDGE_COLOR = "#BBBBBB";
-  const ARCH_W = 500;
-  const ARCH_H = 140;
-  const COL_X_3 = [90, 250, 410];
-  const COL_X_4 = [68, 196, 324, 442];
-  const ROW_Y = [36, 70, 104];
+  const EDGE_COLOR = "#94948E";
+  const ARCH_W = 520;
+  const ARCH_H = 144;
+  const COL_X_3 = [95, 260, 425];
+  const COL_X_4 = [74, 204, 334, 450];
+  const ROW_Y = [36, 72, 108];
 
   const nodeMap = new Map(arch.nodes.map((n) => [n.id, n]));
   const maxCol = Math.max(...arch.nodes.map((n) => n.x));
@@ -84,7 +84,9 @@ function renderCasesHtml(list) {
       ...(p.challenge ? [["case.challenge", p.challenge]] : []),
     ].map(([key, val]) => `<div><dt>${esc(es[key])}</dt><dd>${esc(tr(val))}</dd></div>`).join("");
 
-    return `<li><article class="case" aria-labelledby="${esc(titleId)}"><p class="item-year">${esc(tr(p.year))}</p><div class="item-body"><h3 class="item-title" id="${esc(titleId)}">${esc(tr(p.title))}</h3><p class="item-context">${esc(tr(p.context))}</p>${renderCompanyLogos(p.companies)}<dl class="case-fields">${fields}</dl>${p.arch ? renderArchSvg(p.arch) : ""}${renderStack(p.stack)}</div></article></li>`;
+    const metaHtml = `<div class="item-meta"><p class="item-year">${esc(tr(p.year))}</p>${p.modality ? `<p class="item-modality">${esc(tr(p.modality))}</p>` : ""}</div>`;
+
+    return `<li><article class="case" aria-labelledby="${esc(titleId)}">${metaHtml}<div class="item-body"><h3 class="item-title" id="${esc(titleId)}">${esc(tr(p.title))}</h3><p class="item-context">${esc(tr(p.context))}</p>${renderCompanyLogos(p.companies)}<dl class="case-fields">${fields}</dl>${p.arch ? renderArchSvg(p.arch) : ""}${renderStack(p.stack)}</div></article></li>`;
   }).join("\n            ");
 }
 
@@ -317,6 +319,13 @@ ${buildJsonLd()}
         <section class="section is-first" id="about" aria-labelledby="about-title">
           <h2 class="section-title" id="about-title"><span class="section-num">(01)</span> <span data-i18n="about.title">${esc(es["about.title"])}</span></h2>
           <p class="about-text" data-i18n="about.body">${esc(es["about.body"])}</p>
+          <div class="about-highlights">
+            <a class="oss-award" href="https://supabase.com/builderday/city/santiago" target="_blank" rel="noopener noreferrer">
+              <span class="award-dot" aria-hidden="true"></span>
+              <span data-i18n="about.award">${esc(es["about.award"])}</span>
+              <span class="client-ext" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </section>
 
         <section class="section" id="work" aria-labelledby="work-title">
@@ -352,6 +361,12 @@ ${buildJsonLd()}
           <h2 class="section-title" id="contact-title"><span class="section-num">(06)</span> <span data-i18n="contact.title">${esc(es["contact.title"])}</span></h2>
           <p class="contact-lead" data-i18n="contact.lead">${esc(es["contact.lead"])}</p>
           <a class="contact-email" href="mailto:maximiliano.santibanez@mail.udp.cl">maximiliano.santibanez@mail.udp.cl</a>
+          <div class="contact-actions">
+            <button class="contact-copy" type="button" id="copy-email" data-email="maximiliano.santibanez@mail.udp.cl" data-i18n="contact.copy">${esc(es["contact.copy"])}</button>
+            <a class="oss-action cv-trigger" href="./cv.pdf" target="_blank" rel="noopener"><span data-i18n="cta.cv">${esc(es["cta.cv"])}</span><span class="client-ext" aria-hidden="true">↗</span></a>
+            <a class="oss-action" href="https://www.linkedin.com/in/maximiliano-gabriel-santib%C3%A1%C3%B1ez-hern%C3%A1ndez-026277396/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="client-ext" aria-hidden="true">↗</span></a>
+            <a class="oss-action" href="https://github.com/maxisantibanez" target="_blank" rel="noopener"><span>GitHub</span><span class="client-ext" aria-hidden="true">↗</span></a>
+          </div>
         </section>
       </main>
 
@@ -382,7 +397,7 @@ function buildLlmsTxt() {
     const nodes = (p.arch?.nodes ?? []).map((n) => tr(n.label, "es"));
     const techs = [...new Set([...nodes, ...(p.stack ?? [])])].join(", ");
     return [
-      `### ${tr(p.title, "es")} (${tr(p.year, "es")})`,
+      `### ${tr(p.title, "es")} (${tr(p.year, "es")}${p.modality ? ` · ${tr(p.modality, "es")}` : ""})`,
       `- **Empresa / Contexto**: ${tr(p.context, "es")}${companies ? ` — ${companies}` : ""}`,
       `- **Problema**: ${tr(p.problem, "es")}`,
       `- **Rol**: ${tr(p.role, "es")}`,

@@ -22,8 +22,8 @@
         "en": "Quotes, production, inventory and institutional orders were managed separately."
       },
       "role": {
-        "es": "Desarrollador full stack en un equipo de dos: arquitectura del ERP/CRM operativo, portales B2B, motor de inventario y sincronización con Odoo para ventas web.",
-        "en": "Full-stack developer in a two-person team: operational ERP/CRM architecture, B2B portals, inventory engine, and Odoo synchronization for web sales."
+        "es": "Desarrollador full stack (foco en backend y arquitectura) en un equipo de dos: diseño del ERP/CRM operativo, motor de inventario, sincronización con Odoo para ventas web y portales B2B.",
+        "en": "Full-stack developer (backend & architecture focus) in a two-person team: operational ERP/CRM design, inventory engine, Odoo sync for web sales, and B2B portals."
       },
       "impact": {
         "es": "En uso activo por más de 10 personas entre ventas, inventario y confección: centraliza la operación interna en el ERP propio y sincroniza stock con Odoo, con trazabilidad de cada movimiento.",
@@ -40,6 +40,10 @@
       "year": {
         "es": "Dic 2025 – presente",
         "en": "Dec 2025 – present"
+      },
+      "modality": {
+        "es": "Freelance · evolutivo",
+        "en": "Freelance · ongoing"
       },
       "arch": {
         "nodes": [
@@ -77,8 +81,8 @@
         "en": "Compatibility loading and catalog control were manual, causing errors and returns."
       },
       "role": {
-        "es": "Desarrollador full stack: diseño y desarrollo completo de automatizaciones con Mercado Libre API.",
-        "en": "Full-stack developer: end-to-end design and development of automations with the Mercado Libre API."
+        "es": "Desarrollador full stack (foco en backend e integraciones): arquitectura y desarrollo completo del pipeline de automatización con Mercado Libre API.",
+        "en": "Full-stack developer (backend & integrations focus): end-to-end architecture and development of the Mercado Libre API automation pipeline."
       },
       "impact": {
         "es": "En uso diario por 2 operadores del catálogo: permitió liberar más de 8.000 publicaciones restringidas por Mercado Libre, destrabando un cuello de botella operacional y ampliando el catálogo disponible para venta. Automatiza la carga de compatibilidades vía API con revisión humana, reduciendo errores manuales y dando visibilidad operacional.",
@@ -95,6 +99,10 @@
       "year": {
         "es": "Sep – Nov 2026",
         "en": "Sep – Nov 2026"
+      },
+      "modality": {
+        "es": "Proyecto por encargo",
+        "en": "Contract project"
       },
       "arch": {
         "nodes": [
@@ -140,8 +148,8 @@
         "en": "The plant relied on licensed desktop software, close to expiring, to detail, produce and ship rebar."
       },
       "role": {
-        "es": "Desarrollador full stack: arquitectura, motor de cálculo, API, interfaz y despliegue.",
-        "en": "Full-stack developer: architecture, calculation engine, API, interface and deployment."
+        "es": "Desarrollador full stack (foco en backend y motor de cálculo): arquitectura, motor geométrico, API, interfaz de planta y despliegue.",
+        "en": "Full-stack developer (backend & calculation engine focus): architecture, geometric engine, API, plant interface, and deployment."
       },
       "impact": {
         "es": "En producción en planta desde oct 2026 con 7 operadores activos y jefaturas: unifica el flujo del despiece al despacho, con cálculos validados contra casos reales.",
@@ -158,6 +166,10 @@
       "year": {
         "es": "Oct 2026 – presente",
         "en": "Oct 2026 – present"
+      },
+      "modality": {
+        "es": "Freelance · evolutivo",
+        "en": "Freelance · ongoing"
       },
       "arch": {
         "nodes": [
@@ -253,7 +265,7 @@
       "repo": "https://github.com/maxisantibanez/ecovictus",
       "demo": null,
       "year": "2026",
-      "hidden": false
+      "hidden": true
     }
   ],
   "internship": [
@@ -279,8 +291,8 @@
         "en": "Collections and expense reports relied on paper receipts and were re-entered by hand several times."
       },
       "role": {
-        "es": "Desarrollador full stack en mi práctica profesional.",
-        "en": "Full-stack developer during my internship."
+        "es": "Desarrollador full stack (foco en backend e integración contable) en mi práctica profesional.",
+        "en": "Full-stack developer (backend & accounting integration focus) during my internship."
       },
       "impact": {
         "es": "En uso: digitaliza la rendición de gastos de hasta 15 vendedores en terreno y centraliza la validación contable para 3 analistas de cobranza, con registro auditable.",

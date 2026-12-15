@@ -88,14 +88,14 @@
 
   // Color único para nodos — se diferencia capa con opacidad del trazo de arista
   const NODE_COLOR = "#111111";   // texto principal, máximo contraste
-  const EDGE_COLOR = "#BBBBBB";   // gris medio, no compite con los nodos
+  const EDGE_COLOR = "#94948E";   // trazo nítido también en móvil
 
-  // Grilla adaptable (3 o 4 columnas × 3 filas) con margen generoso para las etiquetas
-  const ARCH_W = 500;
-  const ARCH_H = 140;
-  const COL_X_3 = [90, 250, 410];          // centrado cuando hay 3 columnas (x: 0..2)
-  const COL_X_4 = [68, 196, 324, 442];     // 4 columnas (x: 0..3)
-  const ROW_Y = [36, 70, 104];             // y centros por fila
+  // Grilla adaptable (3 o 4 columnas × 3 filas) con margen generoso para etiquetas de 12.5px
+  const ARCH_W = 520;
+  const ARCH_H = 144;
+  const COL_X_3 = [95, 260, 425];          // centrado cuando hay 3 columnas (x: 0..2)
+  const COL_X_4 = [74, 204, 334, 450];     // 4 columnas (x: 0..3)
+  const ROW_Y = [36, 72, 108];             // y centros por fila
 
   function archDiagram(arch) {
     const nodeMap = new Map(arch.nodes.map((n) => [n.id, n]));
@@ -222,7 +222,10 @@
       const titleId = `case-${p.id}`;
 
       return el("li", {}, el("article", { class: "case", "aria-labelledby": titleId }, [
-        el("p", { class: "item-year", text: tr(p.year) }),
+        el("div", { class: "item-meta" }, [
+          el("p", { class: "item-year", text: tr(p.year) }),
+          p.modality ? el("p", { class: "item-modality", text: tr(p.modality) }) : null,
+        ]),
         el("div", { class: "item-body" }, [
           el("h3", { class: "item-title", id: titleId, text: tr(p.title) }),
           el("p", { class: "item-context", text: tr(p.context) }),
@@ -374,20 +377,42 @@
   // Abre el PDF en un diálogo dentro de la página. Si el navegador no muestra PDFs
   // embebidos (la mayoría de los móviles), el link sigue su curso y abre una pestaña.
   function setupCvViewer() {
-    const link = document.getElementById("cv-open");
+    const triggers = document.querySelectorAll("#cv-open, .cv-trigger");
     const dialog = document.getElementById("cv-dialog");
     const frame = document.getElementById("cv-frame");
-    if (!dialog?.showModal || !navigator.pdfViewerEnabled) return;
+    if (!dialog?.showModal || !navigator.pdfViewerEnabled || !triggers.length) return;
 
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (!frame.getAttribute("src")) frame.src = link.getAttribute("href");
-      dialog.showModal();
+    triggers.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (!frame.getAttribute("src")) frame.src = link.getAttribute("href");
+        dialog.showModal();
+      });
     });
     document.getElementById("cv-close").addEventListener("click", () => dialog.close());
     // clic en el fondo oscuro cierra
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
+    });
+  }
+
+  function setupCopyEmail() {
+    const btn = document.getElementById("copy-email");
+    if (!btn || !navigator.clipboard) return;
+    let timer = null;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email || "maximiliano.santibanez@mail.udp.cl");
+        btn.textContent = state.i18n ? t("contact.copied") : "Correo copiado";
+        btn.classList.add("is-copied");
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = state.i18n ? t("contact.copy") : "Copiar correo";
+          btn.classList.remove("is-copied");
+        }, 2000);
+      } catch {
+        /* sin acceso al portapapeles */
+      }
     });
   }
 
@@ -493,6 +518,7 @@
       // si fetch falla (p. ej. abriendo file://), mantenemos el contenido estático intacto.
       console.warn("Usando contenido estático pre-renderizado:", error);
       setupCvViewer();
+      setupCopyEmail();
       setupActiveNav();
       return;
     }
@@ -500,6 +526,7 @@
     render();
     setupToggle();
     setupCvViewer();
+    setupCopyEmail();
     setupActiveNav(); // después de render: ya se sabe qué secciones están visibles
   }
 
