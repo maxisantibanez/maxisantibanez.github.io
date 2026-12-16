@@ -159,7 +159,7 @@
       return m;
     };
     defs.append(mk(markerId, "#8A877E"));
-    defs.append(mk(markerLitId, "#C2341A"));
+    defs.append(mk(markerLitId, "#0B7A72"));
     root.append(defs);
 
     // Aristas conectando puerto derecho -> puerto izquierdo

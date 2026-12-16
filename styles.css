@@ -5,8 +5,8 @@
   --muted: #52504B;
   --line: #DCDAD2;
   --line-strong: #BDBAB0;
-  --accent: #C2341A;
-  --accent-soft: rgb(194 52 26 / 0.08);
+  --accent: #0B7A72;
+  --accent-soft: rgb(11 122 114 / 0.08);
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -60,7 +60,7 @@ a {
 }
 
 ::selection {
-  background: rgb(194 52 26 / 0.15);
+  background: rgb(11 122 114 / 0.16);
   color: var(--text);
 }
 
@@ -608,7 +608,7 @@ a.client-logo:focus-visible {
 }
 
 .arch-svg.has-focus .arch-node.is-active .arch-box {
-  fill: #FFF7F5;
+  fill: #EFF9F8;
   stroke: var(--accent);
   stroke-width: 1.75;
 }
@@ -663,8 +663,8 @@ a.client-logo:focus-visible {
   gap: 0.45rem;
   margin-top: 0.55rem;
   padding: 0.22rem 0.65rem;
-  background: #FFF7F5;
-  border: 1px solid rgb(194 52 26 / 0.3);
+  background: #EFF9F8;
+  border: 1px solid rgb(11 122 114 / 0.3);
   border-radius: 3px;
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -676,7 +676,7 @@ a.client-logo:focus-visible {
 a.oss-award:hover,
 a.oss-award:focus-visible {
   border-color: var(--accent);
-  background: rgb(194 52 26 / 0.1);
+  background: rgb(11 122 114 / 0.1);
 }
 
 .award-dot {

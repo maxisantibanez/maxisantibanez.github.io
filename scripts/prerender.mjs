@@ -58,7 +58,7 @@ function renderArchSvg(arch, caseId) {
     });
   });
 
-  const defsHtml = `<defs><marker id="${markerId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L7,4 L1,6.5" fill="none" stroke="#8A877E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></marker><marker id="${markerLitId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L7,4 L1,6.5" fill="none" stroke="#C2341A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs>`;
+  const defsHtml = `<defs><marker id="${markerId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L7,4 L1,6.5" fill="none" stroke="#8A877E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></marker><marker id="${markerLitId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1,1.5 L7,4 L1,6.5" fill="none" stroke="#0B7A72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs>`;
 
   const edgesHtml = arch.edges.map(({ from, to }) => {
     const a = geom.get(from);
@@ -287,7 +287,7 @@ function buildIndexHtml() {
   <meta name="twitter:description" content="${esc(es["meta.description"])}">
   <meta name="twitter:image" content="${SITE_URL}/og.png">
   <meta name="theme-color" content="#F5F4EF">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23151513'/%3E%3Crect x='19' y='19' width='7' height='7' rx='1.5' fill='%23C2341A'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23151513'/%3E%3Crect x='19' y='19' width='7' height='7' rx='1.5' fill='%230B7A72'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
