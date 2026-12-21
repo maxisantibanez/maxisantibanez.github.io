@@ -219,17 +219,18 @@
       "id": "rueda",
       "title": "Rueda",
       "description": {
-        "es": "Screener de análisis fundamental para 30 acciones de la Bolsa de Santiago. Un proceso ETL en Python corre en GitHub Actions para actualizar 5 años de cierres, balances trimestrales y dividendos en Turso, y la web en Next.js muestra cada cálculo del score sin cajas negras.",
-        "en": "Fundamental analysis screener for 30 Santiago Stock Exchange equities. A Python ETL job on GitHub Actions updates 5 years of prices, quarterly financials, and dividends in Turso, with transparent score breakdowns in Next.js."
+        "es": "Plataforma de análisis fundamental para 87 acciones chilenas de la Bolsa de Santiago (84 emisores en la CMF). Reúne screener con Score v2 auditable, balances, dividendos, operaciones de insiders (Art. 20), estructura de propiedad, simulador histórico y un asistente IA contextual (Guarén Bufet) que responde solo sobre datos verificados. Corre en Next.js 16 sobre Turso con dos pipelines en Python en GitHub Actions: un ETL financiero diario y un Radar horario de Hechos Esenciales que procesa PDFs de la CMF en memoria (texto y visión), los resume y clasifica urgencia con IA.",
+        "en": "Fundamental analysis platform covering 87 Santiago Stock Exchange equities (84 CMF issuers). Combines an auditable Score v2 screener, financials, dividend tracker, CMF Art. 20 insider trades, ownership data, a historical simulator, and a contextual AI assistant (Guarén Bufet) grounded strictly in verified platform data. Runs on Next.js 16 and Turso with two independent Python pipelines on GitHub Actions: a daily financial ETL and an hourly CMF Essential Events Radar that parses PDFs in memory (text and vision), summarizes them, and scores urgency with AI."
       },
       "stack": [
-        "Next.js",
+        "Next.js 16",
         "TypeScript",
-        "Python (ETL)",
-        "Turso (SQLite)",
+        "Python (ETL + PyMuPDF)",
+        "Turso (libSQL)",
+        "AI Engineering / LLMs",
         "GitHub Actions"
       ],
-      "repo": "https://github.com/maxisantibanez/Rueda",
+      "repo": null,
       "demo": "https://rueda-chile.vercel.app/",
       "year": "2026",
       "hidden": false

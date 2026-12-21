@@ -175,13 +175,13 @@ function buildJsonLd() {
   });
 
   const ossEntities = visible(projects.openSource).map((p) => ({
-    "@type": "SoftwareSourceCode",
+    "@type": p.repo ? "SoftwareSourceCode" : "SoftwareApplication",
     name: p.title,
     description: tr(p.description, "es"),
-    codeRepository: p.repo,
+    ...(p.repo ? { codeRepository: p.repo } : { applicationCategory: "WebApplication", operatingSystem: "Web" }),
     ...(p.demo ? { url: p.demo } : {}),
     ...(p.award ? { award: tr(p.award.label, "es") } : {}),
-    programmingLanguage: p.stack ?? [],
+    ...(p.repo ? { programmingLanguage: p.stack ?? [] } : { keywords: (p.stack ?? []).join(", ") }),
     author: { "@id": `${SITE_URL}/#person` },
   }));
 
@@ -427,8 +427,10 @@ function buildLlmsTxt() {
 
   const formatOss = (p) => {
     const award = p.award ? ` — **Premio**: [${tr(p.award.label, "es")}](${p.award.url})` : "";
-    const demo = p.demo ? ` — Demo: ${p.demo}` : "";
-    return `- **[${p.title}](${p.repo})** (${tr(p.year, "es")})${award}${demo}: ${tr(p.description, "es")} Stack: ${(p.stack ?? []).join(", ")}.`;
+    const mainUrl = p.repo || p.demo;
+    const titleMd = mainUrl ? `**[${p.title}](${mainUrl})**` : `**${p.title}**`;
+    const demo = p.repo && p.demo ? ` — Demo: ${p.demo}` : "";
+    return `- ${titleMd} (${tr(p.year, "es")})${award}${demo}: ${tr(p.description, "es")} Stack: ${(p.stack ?? []).join(", ")}.`;
   };
 
   const formatJob = (j) =>
