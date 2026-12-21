@@ -1,6 +1,6 @@
 # Maximiliano Santibáñez Hernández
 
-> Desarrollador backend e integraciones. Estudiante de 4.º año de Ingeniería Civil en Informática y Telecomunicaciones (UDP). Construyo ERPs, motores de cálculo e integraciones con APIs que hoy corren en producción. Santiago, Chile. Disponible para sumarme a equipos de ingeniería o tomar proyectos a medida (presencial, híbrido o remoto).
+> Diseño de sistemas & AI Engineering. Estudiante de 4.º año de Ingeniería Civil en Informática y Telecomunicaciones (UDP). Diseño y construyo sistemas a medida, ERPs, integraciones y flujos con AI Engineering que hoy corren en producción. Santiago, Chile. Disponible para sumarme a equipos de ingeniería o tomar proyectos a medida (presencial, híbrido o remoto).
 
 - **Sitio web**: https://maxisantibanez.github.io/
 - **Ubicación**: Santiago, Chile
@@ -11,9 +11,9 @@
 
 ## Sobre mí
 
-Estudio cuarto año en la Universidad Diego Portales. La mayor parte de mi experiencia viene de meterme en operaciones reales (una planta que corta y dobla fierro, una fábrica de ropa institucional, una tienda grande de repuestos en Mercado Libre), entender dónde se les traba el trabajo diario y escribir el software que lo resuelve. Me muevo cómodo en todo el stack, pero donde más rindo es en el backend: modelar reglas de negocio complejas, conectar sistemas que no fueron pensados para hablar entre sí y cuidar que los datos cuadren.
+Estudio cuarto año en la Universidad Diego Portales. La mayor parte de mi experiencia viene de meterme en operaciones reales (una planta que corta y dobla fierro, una fábrica de ropa institucional, una tienda grande de repuestos en Mercado Libre), entender dónde se les traba el trabajo diario y diseñar el sistema que lo resuelve. Me enfoco en arquitectura y diseño de sistemas end-to-end junto con AI Engineering: modelar reglas de negocio complejas, conectar plataformas que no fueron pensadas para hablar entre sí e integrar flujos con IA y agentes para automatizar procesos y acelerar la ingeniería sin sacrificar control ni calidad en producción.
 
-*(English)*: I'm in my fourth year at Universidad Diego Portales. Most of my experience comes from stepping into real operations (a rebar fabrication plant, an institutional apparel manufacturer, a high-volume auto parts store on Mercado Libre), figuring out where daily work gets stuck, and writing the software that fixes it. I'm comfortable across the stack, though my main focus is backend work: modeling messy business rules, connecting systems that weren't built to talk to each other, and making sure the numbers match.
+*(English)*: I'm in my fourth year at Universidad Diego Portales. Most of my experience comes from stepping into real operations (a rebar fabrication plant, an institutional apparel manufacturer, a high-volume auto parts store on Mercado Libre), figuring out where daily work gets stuck, and designing the system that fixes it. I focus on end-to-end systems design and AI Engineering: modeling complex business rules, connecting platforms that weren't built to talk to each other, and integrating AI workflows and agents to automate operations and speed up engineering without sacrificing reliability in production.
 
 ## Trabajo con empresas (Sistemas en producción)
 

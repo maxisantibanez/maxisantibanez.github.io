@@ -194,7 +194,7 @@ function buildJsonLd() {
         name: "Maximiliano Santibáñez Hernández",
         givenName: "Maximiliano",
         familyName: "Santibáñez Hernández",
-        jobTitle: "Desarrollador Backend e Integraciones",
+        jobTitle: "Diseño de Sistemas y AI Engineering",
         description: es["about.body"],
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/og.png`,
@@ -211,9 +211,12 @@ function buildJsonLd() {
         },
         knowsLanguage: ["es", "en"],
         knowsAbout: [
-          "Backend Development",
+          "Systems Design",
+          "AI Engineering",
+          "Software Architecture",
           "API Integration",
           "ERP Systems",
+          "Backend Development",
           "Odoo",
           "Mercado Libre API",
           "Laravel",
@@ -279,7 +282,7 @@ function buildIndexHtml() {
   <meta property="og:title" content="${esc(es["meta.title"])}">
   <meta property="og:description" content="${esc(es["meta.description"])}">
   <meta property="og:image" content="${SITE_URL}/og.png">
-  <meta property="og:image:alt" content="Maximiliano Santibáñez, Desarrollador backend e integraciones">
+  <meta property="og:image:alt" content="Maximiliano Santibáñez, Diseño de sistemas y AI Engineering">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
